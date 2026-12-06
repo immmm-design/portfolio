@@ -1,53 +1,100 @@
+'use client';
+
+import { useState } from 'react';
 import { experiences } from '@/data/experience';
-import { itemsFor } from '@/data/bom';
 import RichText from './RichText';
 import Section from './Section';
+import { ChevronDownIcon } from './icons';
+
+const marks: Record<string, string> = {
+  sourceone: 'S1',
+  freelance: 'IC',
+  stantec: 'St',
+  'addictive-desert': 'AD',
+};
 
 function formatDate(dateStr: string): string {
   if (dateStr === 'Present') return 'Present';
   const [year, month] = dateStr.split('-');
-  const date = new Date(parseInt(year), parseInt(month) - 1);
-  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  return new Date(parseInt(year), parseInt(month) - 1).toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+  });
 }
 
 export default function Experience() {
+  // The most recent role starts open; the rest stay compact until asked.
+  const [open, setOpen] = useState<Record<string, boolean>>({ [experiences[0].id]: true });
+
   return (
     <Section
       id="experience"
       title="Experience"
-      intro="Factory floors in China, mining infrastructure, off-road manufacturing, and my own consulting practice. Different industries, same job: turn requirements into decisions that hold up in production."
+      description="Factory evaluation, consulting, automation, and new product development."
     >
-      <ol className="entries">
-        {experiences.map((exp) => {
-          const items = itemsFor(`#exp-${exp.id}`);
+      <ol className="space-y-4">
+        {experiences.map((exp, index) => {
+          const isOpen = !!open[exp.id];
+          const panelId = `exp-${exp.id}-details`;
           return (
-            <li key={exp.id} id={`exp-${exp.id}`} className="grid gap-x-6 gap-y-3 sm:grid-cols-4">
-              <div className="tech muted space-y-1 text-[0.8rem] leading-snug">
-                <div>
-                  {formatDate(exp.startDate)} – {formatDate(exp.endDate)}
-                </div>
-                <div>{exp.location}</div>
-                {exp.arrangement && <div>{exp.arrangement}</div>}
-                {items.length > 0 && (
-                  <div className="flex gap-1.5 pt-1.5" style={{ color: 'var(--ink)' }}>
-                    {items.map((n) => (
-                      <span key={n} className="balloon balloon-sm" title={`Parts list item ${n}`}>
-                        {n}
+            <li key={exp.id} className="card p-5 sm:p-7">
+              <div className="flex gap-4 sm:gap-5">
+                <span
+                  aria-hidden
+                  className="display hidden h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl text-lg sm:inline-flex"
+                  style={{ background: 'var(--surface-2)', border: '1px solid var(--border)' }}
+                >
+                  {marks[exp.id] ?? exp.company.slice(0, 2)}
+                </span>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="text-[1.2rem] font-semibold tracking-tight">{exp.role}</h3>
+                    <span className="subtle text-sm">
+                      {formatDate(exp.startDate)} – {formatDate(exp.endDate)}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 font-medium">
+                    {exp.company}
+                    <span className="subtle font-normal">, {exp.location}</span>
+                    {index === 0 && <span className="chip chip-accent ml-2.5 align-middle">Most recent</span>}
+                  </p>
+                  {exp.arrangement && <p className="subtle mt-0.5 text-sm">{exp.arrangement}</p>}
+
+                  <p className="mt-3 max-w-[64ch]">{exp.summary}</p>
+
+                  <div className="mt-3.5 flex flex-wrap gap-2">
+                    {exp.highlights.map((h) => (
+                      <span key={h} className="chip">
+                        {h}
                       </span>
                     ))}
                   </div>
-                )}
-              </div>
-              <div className="sm:col-span-3">
-                <h3 className="heading text-[1.6rem]">{exp.role}</h3>
-                <p className="mt-1 font-medium">{exp.company}</p>
-                <ul className="dash-list measure mt-4 space-y-2.5">
-                  {exp.bullets.map((bullet, i) => (
-                    <li key={i} className="muted">
-                      <RichText text={bullet} />
-                    </li>
-                  ))}
-                </ul>
+
+                  <button
+                    type="button"
+                    onClick={() => setOpen((s) => ({ ...s, [exp.id]: !isOpen }))}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    className="accent-text mt-4 inline-flex items-center gap-1 text-sm font-semibold"
+                  >
+                    {isOpen ? 'Hide details' : 'Show details'}
+                    <ChevronDownIcon
+                      width={16}
+                      height={16}
+                      className="transition-transform duration-200"
+                      style={{ transform: isOpen ? 'rotate(180deg)' : undefined }}
+                    />
+                  </button>
+
+                  <ul id={panelId} hidden={!isOpen} className="bullets muted mt-4 max-w-[70ch] space-y-2.5">
+                    {exp.bullets.map((b, i) => (
+                      <li key={i}>
+                        <RichText text={b} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </li>
           );

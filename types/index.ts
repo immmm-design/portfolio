@@ -7,17 +7,33 @@ export interface Experience {
   arrangement?: string;
   startDate: string;
   endDate: string;
+  /** One line a recruiter can read without expanding the entry. */
+  summary: string;
+  /** Two or three short figures shown as chips on the collapsed entry. */
+  highlights: string[];
   bullets: string[];
+}
+
+export interface CaseStudy {
+  problem: string;
+  role: string;
+  work: string[];
+  outcome: string[];
 }
 
 export interface Project {
   id: string;
   title: string;
+  category: string;
   role: string;
   context: string;
+  status: string;
+  /** One-line card description. */
+  summary: string;
+  metrics: string[];
   tags: string[];
-  status?: string;
-  description: string[];
+  image?: { src: string; alt: string; credit?: string };
+  caseStudy: CaseStudy;
   link?: string;
   linkText?: string;
 }
@@ -55,13 +71,4 @@ export interface SiteConfig {
   github?: string;
   accentColor: string;
   animationsEnabled: boolean;
-}
-
-
-/** One row of the hero parts list; `ref.href` points at the section that backs it. */
-export interface BomItem {
-  item: number;
-  qty: string;
-  description: string;
-  ref: { label: string; href: string };
 }

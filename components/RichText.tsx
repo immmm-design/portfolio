@@ -10,7 +10,7 @@ export default function RichText({ text }: { text: string }) {
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          <strong key={i} className="font-semibold" style={{ color: 'var(--ink)' }}>
+          <strong key={i} className="font-semibold" style={{ color: 'var(--text)' }}>
             {part}
           </strong>
         ) : (

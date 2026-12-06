@@ -1,24 +1,22 @@
 import type { Metadata } from "next";
-import { Archivo, B612 } from "next/font/google";
+import { Fraunces, Geist } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/config";
 
 const siteUrl = "https://portfolio1-zeta-olive.vercel.app";
 
-// Archivo carries headings and body (its width axis gives the condensed
-// display cuts); B612, drawn for Airbus cockpit displays, letters the
-// drawing annotations.
-const archivo = Archivo({
+// Fraunces, a soft display serif, sets the name and section titles; Geist
+// carries everything else.
+const fraunces = Fraunces({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  axes: ["opsz", "SOFT"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const b612 = B612({
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-b612",
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -85,12 +83,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${b612.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`dark ${fraunces.variable} ${geist.variable}`} suppressHydrationWarning>
       <head>
-        {/* Applies the stored theme, else the system preference, before first paint. */}
+        {/* Dark is the default; a stored choice of light is applied before first paint. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var d=false;try{var t=localStorage.getItem("ivan-theme");d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}catch(e){}if(d){document.documentElement.classList.add("dark")}})();`,
+            __html: `(function(){try{if(localStorage.getItem("ivan-theme")==="light"){document.documentElement.classList.remove("dark")}}catch(e){}})();`,
           }}
         />
       </head>

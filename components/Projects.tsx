@@ -1,87 +1,201 @@
+'use client';
+
+import { useRef } from 'react';
+import Image from 'next/image';
 import { projects, additionalProjects } from '@/data/projects';
-import { itemsFor } from '@/data/bom';
+import type { Project } from '@/types';
 import RichText from './RichText';
 import Section from './Section';
+import { ArrowRightIcon, ArrowUpRightIcon, CloseIcon } from './icons';
 
-// Context and status strings are stored as "a · b"; the side column sets
-// each part on its own line instead.
-const parts = (value: string) => value.split(' · ');
+/** FoldRide's visuals are withheld while the patent is pending, so it gets a typographic cover. */
+function PatentCover() {
+  return (
+    <div
+      className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center"
+      style={{
+        background:
+          'radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), var(--surface-2)',
+      }}
+    >
+      <span className="display text-[2rem] leading-none">FoldRide Pro</span>
+      <span className="chip chip-accent">U.S. provisional patent filed</span>
+      <span className="subtle text-xs">Visual details withheld while patent is pending</span>
+    </div>
+  );
+}
+
+function CaseStudyDialog({ project, dialogRef }: { project: Project; dialogRef: React.RefObject<HTMLDialogElement | null> }) {
+  const titleId = `cs-${project.id}-title`;
+  const close = () => dialogRef.current?.close();
+  const cs = project.caseStudy;
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="case-study"
+      aria-labelledby={titleId}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
+    >
+      <div className="flex items-center justify-between px-6 py-4" style={{ borderBottom: '1px solid var(--border)' }}>
+        <span className="eyebrow">Case study</span>
+        <button
+          type="button"
+          onClick={close}
+          aria-label="Close case study"
+          className="rounded-full p-2 transition-colors hover:bg-[var(--surface-2)]"
+        >
+          <CloseIcon />
+        </button>
+      </div>
+
+      <div className="overflow-y-auto px-6 pb-8 pt-6 sm:px-8" style={{ maxHeight: 'calc(100dvh - 9rem)' }}>
+        <p className="eyebrow accent-text">{project.category}</p>
+        <h3 id={titleId} className="display mt-2 text-[2.4rem]">
+          {project.title}
+        </h3>
+        <p className="muted mt-1">
+          {project.role}. {project.context}.
+        </p>
+
+        {project.image && (
+          <figure className="mt-6 overflow-hidden rounded-xl" style={{ border: '1px solid var(--border)' }}>
+            <Image src={project.image.src} alt={project.image.alt} width={1200} height={750} className="h-auto w-full" />
+            {project.image.credit && (
+              <figcaption className="subtle px-3 py-2 text-xs">{project.image.credit}</figcaption>
+            )}
+          </figure>
+        )}
+
+        <dl className="mt-7 space-y-6">
+          <div>
+            <dt className="eyebrow">Problem</dt>
+            <dd className="mt-1.5 text-[1.05rem]">{cs.problem}</dd>
+          </div>
+          <div>
+            <dt className="eyebrow">My role</dt>
+            <dd className="mt-1.5">{cs.role}</dd>
+          </div>
+          <div>
+            <dt className="eyebrow">What I did</dt>
+            <dd>
+              <ul className="bullets muted mt-2 space-y-2">
+                {cs.work.map((w, i) => (
+                  <li key={i}><RichText text={w} /></li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt className="eyebrow">Outcome</dt>
+            <dd>
+              <ul className="bullets mt-2 space-y-2">
+                {cs.outcome.map((o, i) => (
+                  <li key={i}><RichText text={o} /></li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 pt-6" style={{ borderTop: '1px solid var(--border)' }}>
+          <div className="flex flex-wrap gap-2">
+            {project.tags.map((t) => (
+              <span key={t} className="chip">{t}</span>
+            ))}
+          </div>
+          {project.link && (
+            <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary min-h-10 text-sm">
+              {project.linkText ?? 'Learn more'}
+              <ArrowUpRightIcon width={16} height={16} />
+            </a>
+          )}
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  return (
+    <article className="card flex flex-col overflow-hidden transition-colors hover:border-[var(--subtle)]">
+      <div className="relative aspect-[16/10]" style={{ borderBottom: '1px solid var(--border)' }}>
+        {project.image ? (
+          <Image
+            src={project.image.src}
+            alt={project.image.alt}
+            fill
+            sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+        ) : (
+          <PatentCover />
+        )}
+        <span className="chip absolute left-3 top-3" style={{ background: 'var(--surface)' }}>
+          {project.category}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <p className="subtle text-sm">{project.context}</p>
+        <h3 className="mt-1 text-[1.3rem] font-semibold tracking-tight">{project.title}</h3>
+        <p className="muted mt-2">{project.summary}</p>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {project.metrics.map((m) => (
+            <span key={m} className="chip chip-accent">{m}</span>
+          ))}
+        </div>
+
+        <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+          <button
+            type="button"
+            onClick={() => dialogRef.current?.showModal()}
+            className="btn btn-secondary min-h-10 text-sm"
+          >
+            Read case study
+            <ArrowRightIcon width={16} height={16} />
+          </button>
+          <span className="subtle text-xs">{project.status}</span>
+        </div>
+      </div>
+
+      <CaseStudyDialog project={project} dialogRef={dialogRef} />
+    </article>
+  );
+}
 
 export default function Projects() {
   return (
     <Section
       id="projects"
       title="Projects"
-      intro="A tested LLM product, a patent-pending consumer device, and a NASA-mentored rover."
+      description="A tested LLM product, a patent-pending consumer device, and a NASA-mentored rover."
     >
-      <div className="entries">
-        {projects.map((project) => {
-          const items = itemsFor(`#project-${project.id}`);
-          return (
-            <article key={project.id} id={`project-${project.id}`} className="grid gap-x-6 gap-y-3 sm:grid-cols-4">
-              <div className="tech muted space-y-1 text-[0.8rem] leading-snug">
-                {items.length > 0 && (
-                  <div className="flex gap-1.5 pb-1.5" style={{ color: 'var(--ink)' }}>
-                    {items.map((n) => (
-                      <span key={n} className="balloon" title={`Parts list item ${n}`}>
-                        {n}
-                      </span>
-                    ))}
-                  </div>
-                )}
-                {parts(project.context).map((line) => (
-                  <div key={line}>{line}</div>
-                ))}
-                {project.status && (
-                  <div className="pt-2" style={{ color: 'var(--ink)' }}>
-                    {parts(project.status).map((line) => (
-                      <div key={line}>{line}</div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="sm:col-span-3">
-                <h3 className="heading text-[2rem]">{project.title}</h3>
-                <p className="mt-1 font-medium">{project.role}</p>
-                <ul className="dash-list measure mt-4 space-y-2.5">
-                  {project.description.map((line, i) => (
-                    <li key={i} className="muted">
-                      <RichText text={line} />
-                    </li>
-                  ))}
-                </ul>
-                <p className="tech muted mt-4 text-[0.8rem]">{project.tags.join(', ')}</p>
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-link mt-4 inline-block font-medium"
-                  >
-                    {project.linkText || 'Learn more'}
-                  </a>
-                )}
-              </div>
-            </article>
-          );
-        })}
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
       </div>
 
-      {additionalProjects.length > 0 && (
-        <div className="section-rule mt-10 pt-8">
-          <h3 className="heading text-xl">Also built</h3>
-          <div className="mt-4 space-y-5">
-            {additionalProjects.map((mini) => (
-              <div key={mini.id} className="measure">
-                <p className="font-semibold">{mini.title}</p>
-                <p className="muted mt-1">{mini.description}</p>
-                <p className="tech muted mt-1.5 text-[0.8rem]">{mini.tags.join(', ')}</p>
-              </div>
+      {additionalProjects.map((mini) => (
+        <div key={mini.id} className="card mt-5 flex flex-col gap-2 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6">
+          <div>
+            <p className="subtle text-sm">Also built</p>
+            <h3 className="font-semibold">{mini.title}</h3>
+            <p className="muted mt-1 max-w-[70ch] text-[0.95rem]">{mini.description}</p>
+          </div>
+          <div className="flex flex-shrink-0 flex-wrap gap-2">
+            {mini.tags.map((t) => (
+              <span key={t} className="chip">{t}</span>
             ))}
           </div>
         </div>
-      )}
+      ))}
     </Section>
   );
 }

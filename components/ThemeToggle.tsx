@@ -9,8 +9,8 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(next)}
-      className="p-2 transition-colors hover:text-[var(--redline)]"
-      style={{ color: 'var(--ink-2)' }}
+      className="rounded-lg p-2 transition-colors hover:bg-[var(--surface-2)]"
+      style={{ color: 'var(--muted)' }}
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
     >

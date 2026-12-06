@@ -50,4 +50,3 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-export const languages = ['English', 'Russian', 'Ukrainian'];

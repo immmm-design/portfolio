@@ -7,21 +7,21 @@ import About from '@/components/About';
 import SkillsAndEducation from '@/components/SkillsAndEducation';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import BackToTop from '@/components/BackToTop';
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <>
       <Navigation />
-      <Hero />
-      <Experience />
-      <Projects />
-      <ProductPhilosophy />
-      <About />
-      <SkillsAndEducation />
-      <Contact />
+      <main>
+        <Hero />
+        <Experience />
+        <Projects />
+        <ProductPhilosophy />
+        <About />
+        <SkillsAndEducation />
+        <Contact />
+      </main>
       <Footer />
-      <BackToTop />
-    </main>
+    </>
   );
 }

@@ -4,20 +4,23 @@ Portfolio site for Ivan Makarenko, a robotics engineer turned technical product 
 
 ## Design
 
-The site borrows the visual language of a released engineering drawing, the documents Ivan works with every day:
+Built for a recruiter's first 30 seconds, following patterns shared by strong personal portfolios:
 
-- **Hero as a drawing sheet**: a sheet border with zone references, a **parts list** whose quantities are real figures from the resume (each row links to the entry that backs it), and a **title block** with role, focus, base, education, languages, and availability.
-- **Item balloons**: the circled numbers on experience and project entries match their parts-list rows.
-- **Palette**: light mode is a plotted sheet on drafting film (graphite on cool paper); dark mode is a CAD model-space viewport. Red is reserved for redline marks: availability, active navigation, focus, and hover.
-- **Type**: Archivo for headings and body (its width axis gives the condensed display cuts) and B612, drawn for Airbus cockpit displays, for drawing annotations.
-- **Motion**: one load sequence, where the sheet frame draws in and the parts list fills. Nothing else animates, and reduced-motion preferences are respected.
+- **Hero answers "who is this?" at a glance**: availability status, name, one-line pitch, two clear actions (view work, download resume), logistics (location, degree), and a photo card showing the most recent role.
+- **Credibility strip** of recognizable employers, customers, and programs.
+- **Experience** as compact cards (summary plus key figures) that expand to the full bullets; the most recent role starts open.
+- **Projects** as image cards that open case studies in an accessible dialog: Problem, My role, What I did, Outcome.
+- **Palette**: charcoal with a gold accent. Dark is the default; the theme toggle switches to a light version.
+- **Type**: Fraunces (display serif) for the name and section titles, Geist for everything else.
+- **Brand**: the "IM" monogram on a gold tile, used in the nav, footer, favicon, and link-preview card.
+- **Motion**: a single entrance on the hero; reduced-motion preferences are respected.
 
 ## Tech Stack
 
 - **Framework**: Next.js 16 with App Router
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS v4 plus design tokens and component classes in `app/globals.css`
-- **Fonts**: Archivo and B612 via `next/font/google`
+- **Fonts**: Fraunces and Geist via `next/font/google`
 
 ## Project Structure
 
@@ -27,34 +30,30 @@ portfolio/
 │   ├── layout.tsx          # Root layout, fonts, metadata, theme boot script
 │   ├── page.tsx            # Page assembly
 │   ├── icon.tsx            # Generated monogram favicon
-│   ├── opengraph-image.tsx # Generated link-preview card
-│   └── globals.css         # Tokens and drawing-set component styles
+│   ├── opengraph-image.tsx # Generated link-preview card (uses the photo)
+│   └── globals.css         # Tokens and shared component styles
 ├── components/
-│   ├── Navigation.tsx      # Fixed nav with scroll spy
-│   ├── Hero.tsx            # Drawing sheet: name, parts list, title block
-│   ├── Section.tsx         # Shared layout: sticky heading column + content
-│   ├── Experience.tsx      # Experience entries
-│   ├── Projects.tsx        # Project entries and "Also built"
-│   ├── ProductPhilosophy.tsx  # "How I work" process flow
-│   ├── About.tsx           # About
-│   ├── SkillsAndEducation.tsx # Skills and Education sections
-│   ├── Contact.tsx         # Contact details with copy buttons
-│   ├── Footer.tsx          # Footer with last-revised month
-│   ├── BackToTop.tsx       # Back-to-top link
+│   ├── Navigation.tsx      # Fixed nav with scroll spy and mobile menu
+│   ├── Hero.tsx            # Hero, photo card, credibility strip
+│   ├── Section.tsx         # Shared section frame
+│   ├── Experience.tsx      # Expandable experience cards
+│   ├── Projects.tsx        # Project cards and case-study dialogs
+│   ├── ProductPhilosophy.tsx  # "How I work"
+│   ├── About.tsx           # About, what I'm looking for
+│   ├── SkillsAndEducation.tsx # Education cards and skill groups
+│   ├── Contact.tsx         # Contact card with copy button
+│   ├── Footer.tsx          # Footer
+│   ├── Logo.tsx            # "IM" monogram
+│   ├── icons.tsx           # Inline SVG icons
 │   ├── ThemeToggle.tsx     # Light/dark switch
 │   ├── useTheme.ts         # Shared theme subscription
 │   └── RichText.tsx        # **bold** markup for key figures in data strings
-├── data/
-│   ├── config.ts           # Site configuration
-│   ├── bom.ts              # Hero parts list (and item balloons)
-│   ├── experience.ts       # Experience data
-│   ├── projects.ts         # Projects data
-│   ├── skills.ts           # Skills data
-│   └── education.ts        # Education data
+├── data/                   # All content: config, experience, projects, skills, education
 ├── types/
 │   └── index.ts            # TypeScript types
 └── public/
-    └── resume/             # Resume PDF location
+    ├── projects/           # Project card images
+    └── resume/             # Resume PDF
 ```
 
 ## Getting Started
@@ -101,7 +100,8 @@ All content is stored in the `data/` folder as TypeScript files. To update:
 3. **Projects**: Add/edit projects in `data/projects.ts`
 4. **Skills**: Modify skill groups in `data/skills.ts`
 5. **Education**: Update degrees in `data/education.ts`
-6. **Parts list**: Edit the hero's figures in `data/bom.ts`. Each row's `ref.href` must match an entry id (`#exp-<id>` or `#project-<id>`), which is also how entries get their item balloons
+6. **Experience cards** show `summary` and `highlights`; the full `bullets` appear when expanded
+7. **Projects** each carry a `caseStudy` (problem, role, work, outcome) and an optional `image` in `public/projects/`
 
 Wrap a phrase in `**double asterisks**` inside an experience or project bullet to emphasize it. Use it sparingly, on the one figure per bullet a reader should catch while skimming.
 
@@ -117,19 +117,26 @@ To add a new project, simply add an object to the `projects` array in `data/proj
 {
   id: 'new-project',
   title: 'Project Title',
+  category: 'AI product',
   role: 'Your Role',
-  context: 'Context/Organization',
+  context: 'Where and when',
+  status: 'Live prototype',
+  summary: 'One line for the card.',
+  metrics: ['Headline figure', 'Second figure'],
   tags: ['Tag1', 'Tag2'],
-  description: [
-    'Description point 1',
-    'Description point 2',
-  ],
-  link: 'https://example.com',
-  linkText: 'View Project',
+  image: { src: '/projects/new-project.jpg', alt: 'What the image shows' }, // optional
+  caseStudy: {
+    problem: 'The problem in one sentence.',
+    role: 'What you owned.',
+    work: ['What you did, with **bold** for the key figure.'],
+    outcome: ['The measurable result.'],
+  },
+  link: 'https://example.com', // optional
+  linkText: 'Open live prototype',
 }
 ```
 
-The site automatically sorts and displays the new project.
+Cards render in array order; the case study opens from the card.
 
 ## Deployment
 

@@ -1,17 +1,21 @@
 import { siteConfig } from '@/data/config';
+import Logo from './Logo';
 
-// Rendered at build time, so "last revised" is the month of the latest deploy.
-const built = new Date();
-const revised = built.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+const year = new Date().getFullYear();
 
 export default function Footer() {
   return (
-    <footer className="px-4 sm:px-8 lg:px-10">
-      <div className="section-rule mx-auto flex max-w-[1180px] flex-wrap justify-between gap-2 py-8 text-sm">
-        <p className="muted">
-          © {built.getFullYear()} {siteConfig.name}
-        </p>
-        <p className="tech muted text-[0.8rem]">Last revised {revised}</p>
+    <footer className="pb-10">
+      <div className="container-page flex flex-wrap items-center justify-between gap-4 pt-8" style={{ borderTop: '1px solid var(--border)' }}>
+        <div className="flex items-center gap-3">
+          <Logo size={28} />
+          <span className="subtle text-sm">
+            © {year} {siteConfig.name}
+          </span>
+        </div>
+        <a href="#top" className="subtle text-sm transition-colors hover:text-[var(--text)]">
+          Back to top
+        </a>
       </div>
     </footer>
   );

@@ -1,6 +1,6 @@
 import Section from './Section';
 
-// A real sequence, so it is numbered and joined like a process flow.
+// A real sequence, so the stages are numbered.
 const steps = [
   {
     title: 'Understand',
@@ -15,7 +15,7 @@ const steps = [
   {
     title: 'Validate',
     description:
-      'Test assumptions with prototypes, evaluations, and expert feedback. On the NASA Psyche capstone, mentor review killed our hydraulic design; the vacuum-compatible spring system came out of that loop. On PerkPulse, adding schema-constrained JSON, confidence ratings, and fallback logic took controlled tests to 20/20 valid outputs.',
+      'Test assumptions with prototypes, evaluations, and expert feedback. NASA Psyche mentor review killed our hydraulic design, and the vacuum-compatible springs came out of that loop.',
   },
   {
     title: 'Deliver',
@@ -26,15 +26,13 @@ const steps = [
 
 export default function ProductPhilosophy() {
   return (
-    <Section id="philosophy" title="How I work" intro="Four stages, each grounded in a real project.">
-      <ol className="flow">
+    <Section id="approach" title="How I work" description="Four stages, each grounded in a real project.">
+      <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, i) => (
-          <li key={step.title} className="grid grid-cols-[1.75rem_1fr] gap-x-5">
-            <span className="balloon">{i + 1}</span>
-            <div className="measure">
-              <h3 className="heading text-[1.5rem] leading-[1.75rem]">{step.title}</h3>
-              <p className="muted mt-2">{step.description}</p>
-            </div>
+          <li key={step.title} className="card p-6">
+            <span className="display accent-text text-[1.75rem] leading-none">{String(i + 1).padStart(2, '0')}</span>
+            <h3 className="mt-4 text-[1.1rem] font-semibold">{step.title}</h3>
+            <p className="muted mt-2 text-[0.95rem]">{step.description}</p>
           </li>
         ))}
       </ol>

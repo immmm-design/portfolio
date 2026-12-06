@@ -1,156 +1,107 @@
-import { Fragment } from 'react';
+import Image from 'next/image';
 import { siteConfig } from '@/data/config';
-import { bom } from '@/data/bom';
+import { ArrowRightIcon, DownloadIcon, LinkedInIcon, PinIcon } from './icons';
 
-const columns = ['1', '2', '3', '4', '5', '6'];
-const rows = ['A', 'B', 'C', 'D'];
-
-const titleBlock = [
-  { label: 'Role', value: 'Technical Product Manager' },
-  { label: 'Focus', value: 'Robotics, manufacturing, AI-enabled products' },
-  { label: 'Status', value: 'Available January 2027', status: true },
-  { label: 'Base', value: 'New York, NY. Open to relocation' },
-  { label: 'Education', value: 'M.S., Columbia University, December 2026' },
-  { label: 'Languages', value: 'English, Russian, Ukrainian' },
+// Names a recruiter recognizes: employers, customers supported, programs.
+const workedWith = [
+  'Toyota USA',
+  'Mainspring Energy',
+  'Rough Country',
+  'Stantec',
+  'NASA Psyche',
+  'Columbia University',
 ];
 
-/**
- * Sheet border with zone references, as on an engineering drawing. The four
- * edges draw in on load; labels and ticks sit just outside the frame.
- */
-function SheetFrame() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0">
-      <span className="sheet-line top" />
-      <span className="sheet-line right" />
-      <span className="sheet-line bottom" />
-      <span className="sheet-line left" />
-
-      <div className="hidden sm:block">
-        {columns.map((label, i) => {
-          const center = `${((i + 0.5) / columns.length) * 100}%`;
-          const edge = `${(i / columns.length) * 100}%`;
-          return (
-            <Fragment key={label}>
-              <span className="zone" style={{ top: '-1rem', left: center, transform: 'translateX(-50%)' }}>{label}</span>
-              <span className="zone" style={{ bottom: '-1rem', left: center, transform: 'translateX(-50%)' }}>{label}</span>
-              {i > 0 && (
-                <>
-                  <span className="zone-tick" style={{ top: '-0.4rem', left: edge, width: 1, height: '0.4rem' }} />
-                  <span className="zone-tick" style={{ bottom: '-0.4rem', left: edge, width: 1, height: '0.4rem' }} />
-                </>
-              )}
-            </Fragment>
-          );
-        })}
-        {rows.map((label, i) => {
-          const center = `${((i + 0.5) / rows.length) * 100}%`;
-          const edge = `${(i / rows.length) * 100}%`;
-          return (
-            <Fragment key={label}>
-              <span className="zone" style={{ left: '-0.9rem', top: center, transform: 'translateY(-50%)' }}>{label}</span>
-              <span className="zone" style={{ right: '-0.9rem', top: center, transform: 'translateY(-50%)' }}>{label}</span>
-              {i > 0 && (
-                <>
-                  <span className="zone-tick" style={{ left: '-0.4rem', top: edge, height: 1, width: '0.4rem' }} />
-                  <span className="zone-tick" style={{ right: '-0.4rem', top: edge, height: 1, width: '0.4rem' }} />
-                </>
-              )}
-            </Fragment>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
+const delay = (d: number) => ({ '--d': d }) as React.CSSProperties;
 
 export default function Hero() {
   return (
-    <section id="hero" className="px-4 sm:px-8 lg:px-10 pt-24 pb-12 lg:pb-16">
-      <div className="relative mx-auto max-w-[1180px]">
-        <SheetFrame />
+    <section id="top" className="pb-14 pt-28 lg:pb-20 lg:pt-36">
+      <div className="container-page">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+          <div>
+            <p
+              className="rise inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 text-sm font-medium"
+              style={{ ...delay(0), background: 'var(--surface)', border: '1px solid var(--border)' }}
+            >
+              <span className="h-2 w-2 rounded-full" style={{ background: '#3fb950' }} aria-hidden />
+              Open to Technical PM roles from January 2027
+            </p>
 
-        <div className="sheet grid gap-10 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-8">
-          {/* Name and pitch */}
-          <div className="order-1 lg:col-span-7">
-            <h1 className="display text-[clamp(3.5rem,10vw,7rem)]">
-              Ivan
-              <br />
-              Makarenko
+            <h1 className="display rise mt-6 text-[clamp(3rem,7.2vw,5.5rem)]" style={delay(1)}>
+              Ivan Makarenko
             </h1>
-            <p className="heading mt-6 text-[clamp(1.4rem,2.6vw,2rem)] max-w-[22ch]">
-              I turn customer needs and engineering constraints into manufacturable products.
-            </p>
-            <p className="muted mt-4 max-w-[46ch]">
-              Robotics engineer turned technical product manager, finishing an M.S. in Technology
-              Management at Columbia.
-            </p>
-          </div>
 
-          {/* Actions: under the pitch on mobile, beside the title block on desktop */}
-          <div className="order-2 lg:order-3 lg:col-span-4 lg:self-end">
-            <div className="flex flex-wrap items-center gap-3">
-              <a href="/resume/Ivan_Makarenko_Resume.pdf" download className="btn btn-solid">
+            <p className="rise mt-6 max-w-[36rem] text-[clamp(1.15rem,1.7vw,1.35rem)] leading-[1.55]" style={delay(2)}>
+              Technical product manager with a robotics engineering background.
+            </p>
+            <p className="muted rise mt-3 max-w-[36rem] text-[1.05rem]" style={delay(2)}>
+              I turn customer needs and engineering constraints into manufacturable products, from
+              factory floors in China to AI software.
+            </p>
+
+            <div className="rise mt-8 flex flex-wrap gap-3" style={delay(3)}>
+              <a href="#experience" className="btn btn-primary">
+                View my work
+                <ArrowRightIcon width={17} height={17} />
+              </a>
+              <a href="/resume/Ivan_Makarenko_Resume.pdf" download className="btn btn-secondary">
+                <DownloadIcon width={17} height={17} />
                 Download resume
               </a>
-              <a href={`mailto:${siteConfig.email}`} className="btn btn-outline">
-                Email me
-              </a>
-              <a
-                href={siteConfig.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link ml-1 font-medium"
-              >
-                LinkedIn
-              </a>
             </div>
+
+            <ul className="subtle rise mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm" style={delay(4)}>
+              <li className="inline-flex items-center gap-1.5">
+                <PinIcon width={16} height={16} />
+                New York, NY. Open to relocation
+              </li>
+              <li>M.S. Columbia University, Dec 2026</li>
+              <li>
+                <a
+                  href={siteConfig.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--text)]"
+                >
+                  <LinkedInIcon width={15} height={15} />
+                  LinkedIn
+                </a>
+              </li>
+            </ul>
           </div>
 
-          {/* Parts list: the numbers, each linked to the entry that backs it */}
-          <div className="order-3 lg:order-2 lg:col-span-5 lg:pt-2">
-            <table className="parts-list">
-              <caption className="field-label">Parts list</caption>
-              <thead>
-                <tr>
-                  <th scope="col" className="field-label w-12">Item</th>
-                  <th scope="col" className="field-label w-14">Qty</th>
-                  <th scope="col" className="field-label">Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                {bom.map((row, i) => (
-                  <tr key={row.item} className="fill-in" style={{ '--i': i } as React.CSSProperties}>
-                    <td>
-                      <span className="balloon balloon-sm">{row.item}</span>
-                    </td>
-                    <td className="qty">{row.qty}</td>
-                    <td>
-                      {row.description}
-                      <a href={row.ref.href} className="tech text-link block mt-0.5 text-[0.8rem] muted">
-                        {row.ref.label}
-                      </a>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Title block, bottom right as on a drawing */}
-          <div className="order-4 lg:col-span-8">
-            <div
-              className="title-block grid-cols-2 sm:grid-cols-3 fill-in"
-              style={{ '--i': bom.length } as React.CSSProperties}
-            >
-              {titleBlock.map((cell) => (
-                <div key={cell.label} className={cell.status ? 'status' : undefined}>
-                  <div className="field-label">{cell.label}</div>
-                  <div className="value mt-1 text-[0.95rem] leading-snug">{cell.value}</div>
-                </div>
-              ))}
+          <figure
+            className="card rise mx-auto w-full max-w-[420px] overflow-hidden"
+            style={{ ...delay(2), boxShadow: 'var(--shadow)' }}
+          >
+            <div className="relative aspect-[1/1.02]">
+              <Image
+                src="/me-photo.jpg"
+                alt="Ivan Makarenko"
+                fill
+                priority
+                sizes="(min-width: 1024px) 420px, 90vw"
+                className="object-cover object-[50%_30%]"
+              />
             </div>
-          </div>
+            <figcaption className="px-5 py-4">
+              <div className="eyebrow">Most recently</div>
+              <div className="mt-1 text-[1.05rem] font-semibold">Product Manager, SourceOne Ltd</div>
+              <div className="muted text-sm">Hong Kong, evaluating factories across China</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="mt-16 pt-8 lg:mt-20" style={{ borderTop: '1px solid var(--border)' }}>
+          <p className="eyebrow text-center lg:text-left">Programs and teams I&apos;ve worked with</p>
+          <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-9 gap-y-3 lg:justify-between">
+            {workedWith.map((name) => (
+              <li key={name} className="display text-[1.3rem] muted" style={{ letterSpacing: '-0.01em' }}>
+                {name}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
