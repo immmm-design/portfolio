@@ -1,8 +1,26 @@
 import type { Metadata } from "next";
+import { Archivo, B612 } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/config";
 
 const siteUrl = "https://portfolio1-zeta-olive.vercel.app";
+
+// Archivo carries headings and body (its width axis gives the condensed
+// display cuts); B612, drawn for Airbus cockpit displays, letters the
+// drawing annotations.
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+
+const b612 = B612({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-b612",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -67,16 +85,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} ${b612.variable}`} suppressHydrationWarning>
       <head>
-        {/* Applies the stored theme before first paint so there is no flash. */}
+        {/* Applies the stored theme, else the system preference, before first paint. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("ivan-theme");if(t!=="light"){document.documentElement.classList.add("dark")}}catch(e){document.documentElement.classList.add("dark")}})();`,
+            __html: `(function(){var d=false;try{var t=localStorage.getItem("ivan-theme");d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}catch(e){}if(d){document.documentElement.classList.add("dark")}})();`,
           }}
         />
       </head>
-      <body className="font-sans antialiased">
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

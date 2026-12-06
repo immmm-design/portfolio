@@ -1,10 +1,7 @@
-'use client';
-
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
 import Image from 'next/image';
 import { skillGroups, languages } from '@/data/skills';
 import { education } from '@/data/education';
+import Section from './Section';
 
 function formatDate(dateStr: string): string {
   const [year, month] = dateStr.split('-');
@@ -12,168 +9,64 @@ function formatDate(dateStr: string): string {
   return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 }
 
-const schoolLogos: Record<string, { logo: string; width: number; height: number }> = {
-  columbia: { logo: '/logos/columbia.jpg', width: 72, height: 72 },
-  asu: { logo: '/logos/asu.png', width: 72, height: 72 },
+const schoolLogos: Record<string, string> = {
+  columbia: '/logos/columbia.jpg',
+  asu: '/logos/asu.png',
 };
 
 export default function SkillsAndEducation() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-
   return (
-    <section
-      id="skills"
-      ref={ref}
-      className="py-14 lg:py-20"
-      style={{ backgroundColor: 'var(--bg-muted)' }}
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-          {/* LEFT: Skills */}
-          <div>
-            <motion.h2
-              initial={{ opacity: 0, y: 20, scale: 0.95 }}
-              animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-              transition={{ duration: 0.6, ease: 'easeOut' }}
-              className="text-3xl lg:text-4xl font-bold mb-3"
-              style={{ color: 'var(--text-main)' }}
-            >
-              Skills &amp; Tools
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20, scale: 0.95 }}
-              animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-              transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
-              className="text-base mb-8"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              Software, hardware, and everything between.
-            </motion.p>
-
-            <div className="grid sm:grid-cols-2 gap-5">
-              {skillGroups.map((group, index) => (
-                <motion.div
-                  key={group.title}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.15 + index * 0.06 }}
-                  className="rounded-xl border p-4"
-                  style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
-                >
-                  <h3
-                    className="text-sm font-bold mb-3"
-                    style={{ color: 'var(--accent-primary)' }}
-                  >
-                    {group.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed" style={{ color: 'var(--text-main)' }}>
-                    {group.skills.join(' · ')}
-                  </p>
-                </motion.div>
-              ))}
+    <>
+      <Section id="skills" title="Skills">
+        <dl className="spec">
+          {skillGroups.map((group) => (
+            <div key={group.title} className="grid gap-x-6 gap-y-1 sm:grid-cols-4">
+              <dt className="tech muted text-[0.85rem] sm:pt-0.5">{group.title}</dt>
+              <dd className="sm:col-span-3">{group.skills.join(', ')}</dd>
             </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.45 }}
-              className="mt-5 flex items-center gap-3 rounded-xl border p-4"
-              style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}
-            >
-              <span className="text-sm font-bold" style={{ color: 'var(--accent-primary)' }}>
-                Languages
-              </span>
-              <span className="text-sm" style={{ color: 'var(--text-main)' }}>
-                {languages.join(' · ')}
-              </span>
-              <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                (fluent in all three)
-              </span>
-            </motion.div>
+          ))}
+          <div className="grid gap-x-6 gap-y-1 sm:grid-cols-4">
+            <dt className="tech muted text-[0.85rem] sm:pt-0.5">Languages</dt>
+            <dd className="sm:col-span-3">{languages.join(', ')}, all fluent</dd>
           </div>
+        </dl>
+      </Section>
 
-          {/* RIGHT: Education */}
-          <div id="education">
-            <motion.h2
-              initial={{ opacity: 0, y: 20, scale: 0.95 }}
-              animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-              transition={{ duration: 0.6, ease: 'easeOut' }}
-              className="text-3xl lg:text-4xl font-bold mb-3"
-              style={{ color: 'var(--text-main)' }}
-            >
-              Education
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20, scale: 0.95 }}
-              animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-              transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
-              className="text-base mb-8"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              Engineering foundation, product management focus.
-            </motion.p>
-
-            <div className="space-y-4">
-              {education.map((edu, index) => {
-                const info = schoolLogos[edu.id];
-                const expected = edu.endDate.includes('2026');
-                return (
-                  <motion.div
-                    key={edu.id}
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.15 + index * 0.08 }}
-                    className="rounded-2xl p-5 lg:p-6 border-l-4 transition-shadow hover:shadow-md"
-                    style={{
-                      backgroundColor: 'var(--bg-card)',
-                      borderLeftColor: 'var(--accent-primary)',
-                      borderTop: '1px solid var(--border-subtle)',
-                      borderRight: '1px solid var(--border-subtle)',
-                      borderBottom: '1px solid var(--border-subtle)',
-                    }}
-                  >
-                    <div className="flex items-start gap-4">
-                      {info && (
-                        <div className="flex-shrink-0">
-                          <Image
-                            src={info.logo}
-                            alt={edu.institution}
-                            width={info.width}
-                            height={info.height}
-                            className="object-contain rounded-md"
-                          />
-                        </div>
-                      )}
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-baseline justify-between gap-2 mb-1">
-                          <h3 className="text-base lg:text-lg font-bold leading-snug" style={{ color: 'var(--text-main)' }}>
-                            {edu.degree}
-                          </h3>
-                        </div>
-                        <p className="text-sm font-medium" style={{ color: 'var(--text-main)' }}>
-                          {edu.institution}
-                        </p>
-                        <div className="flex items-center gap-2 mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
-                          <span>{edu.location}</span>
-                          <span aria-hidden>·</span>
-                          <span>
-                            {formatDate(edu.startDate)} – {formatDate(edu.endDate)}
-                            {expected ? ' (Expected)' : ''}
-                          </span>
-                        </div>
-                        <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                          {edu.note}
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
+      <Section id="education" title="Education">
+        <div className="entries">
+          {education.map((edu) => {
+            const expected = edu.endDate.includes('2026');
+            const logo = schoolLogos[edu.id];
+            return (
+              <div key={edu.id} className="grid gap-x-6 gap-y-3 sm:grid-cols-4">
+                <div className="tech muted space-y-1 text-[0.8rem] leading-snug">
+                  <div>
+                    {formatDate(edu.startDate)} – {formatDate(edu.endDate)}
+                    {expected ? ' (expected)' : ''}
+                  </div>
+                  <div>{edu.location}</div>
+                </div>
+                <div className="flex gap-4 sm:col-span-3">
+                  {logo && (
+                    <Image
+                      src={logo}
+                      alt=""
+                      width={52}
+                      height={52}
+                      className="h-[52px] w-[52px] flex-shrink-0 object-contain"
+                    />
+                  )}
+                  <div>
+                    <h3 className="heading text-[1.5rem]">{edu.degree}</h3>
+                    <p className="mt-1 font-medium">{edu.institution}</p>
+                    <p className="muted mt-2">{edu.note}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
-      </div>
-    </section>
+      </Section>
+    </>
   );
 }

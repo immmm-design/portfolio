@@ -3,8 +3,8 @@ import { ImageResponse } from 'next/og';
 export const size = { width: 64, height: 64 };
 export const contentType = 'image/png';
 
-// Monogram favicon, so the browser tab reads as this site rather than the
-// framework default.
+// Monogram favicon in the site's drawing style: graphite on drafting film,
+// with a redline rule underneath.
 export default function Icon() {
   return new ImageResponse(
     (
@@ -13,17 +13,16 @@ export default function Icon() {
           width: '100%',
           height: '100%',
           display: 'flex',
+          flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#2563eb',
-          borderRadius: 14,
-          color: '#ffffff',
-          fontSize: 32,
-          fontWeight: 700,
-          letterSpacing: -1,
+          background: '#f3f5f7',
+          border: '4px solid #1c2228',
+          color: '#1c2228',
         }}
       >
-        IM
+        <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: -1, lineHeight: 1 }}>IM</div>
+        <div style={{ width: 30, height: 4, background: '#c8102e', marginTop: 4 }} />
       </div>
     ),
     size

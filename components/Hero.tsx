@@ -1,205 +1,156 @@
-'use client';
-
-import { useRef } from 'react';
-import { useScroll, useTransform, motion } from 'framer-motion';
+import { Fragment } from 'react';
 import { siteConfig } from '@/data/config';
-import { useTheme } from './useTheme';
-import Image from 'next/image';
+import { bom } from '@/data/bom';
+
+const columns = ['1', '2', '3', '4', '5', '6'];
+const rows = ['A', 'B', 'C', 'D'];
+
+const titleBlock = [
+  { label: 'Role', value: 'Technical Product Manager' },
+  { label: 'Focus', value: 'Robotics, manufacturing, AI-enabled products' },
+  { label: 'Status', value: 'Available January 2027', status: true },
+  { label: 'Base', value: 'New York, NY. Open to relocation' },
+  { label: 'Education', value: 'M.S., Columbia University, December 2026' },
+  { label: 'Languages', value: 'English, Russian, Ukrainian' },
+];
+
+/**
+ * Sheet border with zone references, as on an engineering drawing. The four
+ * edges draw in on load; labels and ticks sit just outside the frame.
+ */
+function SheetFrame() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      <span className="sheet-line top" />
+      <span className="sheet-line right" />
+      <span className="sheet-line bottom" />
+      <span className="sheet-line left" />
+
+      <div className="hidden sm:block">
+        {columns.map((label, i) => {
+          const center = `${((i + 0.5) / columns.length) * 100}%`;
+          const edge = `${(i / columns.length) * 100}%`;
+          return (
+            <Fragment key={label}>
+              <span className="zone" style={{ top: '-1rem', left: center, transform: 'translateX(-50%)' }}>{label}</span>
+              <span className="zone" style={{ bottom: '-1rem', left: center, transform: 'translateX(-50%)' }}>{label}</span>
+              {i > 0 && (
+                <>
+                  <span className="zone-tick" style={{ top: '-0.4rem', left: edge, width: 1, height: '0.4rem' }} />
+                  <span className="zone-tick" style={{ bottom: '-0.4rem', left: edge, width: 1, height: '0.4rem' }} />
+                </>
+              )}
+            </Fragment>
+          );
+        })}
+        {rows.map((label, i) => {
+          const center = `${((i + 0.5) / rows.length) * 100}%`;
+          const edge = `${(i / rows.length) * 100}%`;
+          return (
+            <Fragment key={label}>
+              <span className="zone" style={{ left: '-0.9rem', top: center, transform: 'translateY(-50%)' }}>{label}</span>
+              <span className="zone" style={{ right: '-0.9rem', top: center, transform: 'translateY(-50%)' }}>{label}</span>
+              {i > 0 && (
+                <>
+                  <span className="zone-tick" style={{ left: '-0.4rem', top: edge, height: 1, width: '0.4rem' }} />
+                  <span className="zone-tick" style={{ right: '-0.4rem', top: edge, height: 1, width: '0.4rem' }} />
+                </>
+              )}
+            </Fragment>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export default function Hero() {
-  const theme = useTheme();
-  const heroRef = useRef(null);
-
-  // Parallax effect - background moves slower than scroll (0.3 speed ratio)
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start']
-  });
-
-  const backgroundY = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.querySelector(sectionId);
-    if (element) {
-      const offset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
-    }
-  };
-
   return (
-    <section
-      ref={heroRef}
-      id="hero"
-      className="relative w-full flex items-center justify-center overflow-hidden"
-      style={{
-        paddingTop: '96px',
-        paddingBottom: '96px',
-        minHeight: '80vh',
-      }}
-    >
-      {/* Background Images with Parallax */}
-      <motion.div
-        className="absolute inset-0 z-0"
-        style={{ y: backgroundY }}
-      >
-        {/* Light mode background (NYC Day) */}
-        <div
-          className="absolute inset-0 transition-opacity duration-700"
-          style={{
-            opacity: theme === 'light' ? 1 : 0,
-          }}
-        >
-          <Image
-            src="/nyc-day.png"
-            alt="NYC Day"
-            fill
-            className="object-cover"
-            priority
-            quality={90}
-          />
-        </div>
+    <section id="hero" className="px-4 sm:px-8 lg:px-10 pt-24 pb-12 lg:pb-16">
+      <div className="relative mx-auto max-w-[1180px]">
+        <SheetFrame />
 
-        {/* Dark mode background (NYC Night) */}
-        <div
-          className="absolute inset-0 transition-opacity duration-700"
-          style={{
-            opacity: theme === 'dark' ? 1 : 0,
-          }}
-        >
-          <Image
-            src="/nyc-night.png"
-            alt="NYC Night"
-            fill
-            className="object-cover"
-            priority
-            quality={90}
-          />
-        </div>
-
-        {/* Overlay for text readability */}
-        <div
-          className="absolute inset-0 transition-opacity duration-700"
-          style={{
-            backgroundColor: theme === 'light' ? 'rgba(255, 255, 255, 0.75)' : 'rgba(0, 0, 0, 0.6)',
-          }}
-        />
-      </motion.div>
-
-      {/* Content */}
-      <div
-        className="hero-fade-in w-full px-6 lg:px-8 relative z-10"
-        style={{
-          maxWidth: '1100px',
-          margin: '0 auto',
-        }}
-      >
-        <div className="flex flex-col items-center justify-center text-center">
-          {/* Overline: name and target role, so a recruiter knows whose page this is */}
-          <div
-            className="mb-4 tracking-wider uppercase font-semibold"
-            style={{
-              fontSize: '0.875rem',
-              letterSpacing: '0.08em',
-              color: 'var(--hero-accent)',
-            }}
-          >
-            {siteConfig.name} · Technical Product Manager
+        <div className="sheet grid gap-10 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-8">
+          {/* Name and pitch */}
+          <div className="order-1 lg:col-span-7">
+            <h1 className="display text-[clamp(3.5rem,10vw,7rem)]">
+              Ivan
+              <br />
+              Makarenko
+            </h1>
+            <p className="heading mt-6 text-[clamp(1.4rem,2.6vw,2rem)] max-w-[22ch]">
+              I turn customer needs and engineering constraints into manufacturable products.
+            </p>
+            <p className="muted mt-4 max-w-[46ch]">
+              Robotics engineer turned technical product manager, finishing an M.S. in Technology
+              Management at Columbia.
+            </p>
           </div>
 
-          {/* Main Headline */}
-          <h1
-            className="font-bold mb-5"
-            style={{
-              fontSize: 'clamp(1.9rem, 5vw, 3rem)',
-              lineHeight: '1.15',
-              color: 'var(--hero-text-main)',
-            }}
-          >
-            I turn customer needs and engineering constraints into manufacturable products
-          </h1>
-
-          {/* Subheadline / Bio */}
-          <p
-            className="mb-4"
-            style={{
-              fontSize: 'clamp(1.05rem, 2vw, 1.15rem)',
-              lineHeight: '1.6',
-              maxWidth: '720px',
-              margin: '16px auto 0',
-              color: 'var(--hero-text-muted)',
-            }}
-          >
-            Robotics engineer turned technical PM for hardware, manufacturing, and AI-enabled products. I&apos;ve evaluated 10 factories across China for U.S. customers including Toyota USA, built and deployed an LLM app, and filed a U.S. provisional patent application.
-          </p>
-
-          {/* Logistics line: the three things a recruiter checks first */}
-          <p
-            className="mb-6"
-            style={{
-              fontSize: '0.95rem',
-              marginTop: '16px',
-              color: 'var(--hero-text-muted)',
-            }}
-          >
-            Columbia M.S., December 2026 · New York, NY · Open to relocation
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-6 w-full sm:w-auto">
-            <button
-              onClick={() => scrollToSection('#experience')}
-              className="w-full sm:w-auto px-7 py-3 font-semibold rounded-full transition-all hover:shadow-lg hover:brightness-110"
-              style={{
-                backgroundColor: 'var(--hero-accent)',
-                color: '#ffffff',
-                border: 'none',
-                minWidth: '220px',
-              }}
-            >
-              View My Work
-            </button>
-            <a
-              href="/resume/Ivan_Makarenko_Resume.pdf"
-              download
-              className="w-full sm:w-auto px-7 py-3 font-medium rounded-full transition-all hover:shadow-lg text-center"
-              style={{
-                backgroundColor: 'transparent',
-                color: 'var(--hero-accent)',
-                border: '1px solid var(--hero-accent)',
-                minWidth: '220px',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--hero-accent)';
-                e.currentTarget.style.color = '#ffffff';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-                e.currentTarget.style.color = 'var(--hero-accent)';
-              }}
-            >
-              Download Resume
-            </a>
+          {/* Actions: under the pitch on mobile, beside the title block on desktop */}
+          <div className="order-2 lg:order-3 lg:col-span-4 lg:self-end">
+            <div className="flex flex-wrap items-center gap-3">
+              <a href="/resume/Ivan_Makarenko_Resume.pdf" download className="btn btn-solid">
+                Download resume
+              </a>
+              <a href={`mailto:${siteConfig.email}`} className="btn btn-outline">
+                Email me
+              </a>
+              <a
+                href={siteConfig.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link ml-1 font-medium"
+              >
+                LinkedIn
+              </a>
+            </div>
           </div>
 
-          {/* LinkedIn link */}
-          <a
-            href={siteConfig.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium transition-opacity hover:opacity-80"
-            style={{ color: 'var(--hero-text-muted)' }}
-          >
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.27c-.97 0-1.75-.79-1.75-1.76s.78-1.76 1.75-1.76 1.75.79 1.75 1.76-.78 1.76-1.75 1.76zm13.5 12.27h-3v-5.6c0-3.37-4-3.11-4 0v5.6h-3v-11h3v1.76c1.4-2.59 7-2.78 7 2.48v6.76z" />
-            </svg>
-            LinkedIn
-          </a>
+          {/* Parts list: the numbers, each linked to the entry that backs it */}
+          <div className="order-3 lg:order-2 lg:col-span-5 lg:pt-2">
+            <table className="parts-list">
+              <caption className="field-label">Parts list</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="field-label w-12">Item</th>
+                  <th scope="col" className="field-label w-14">Qty</th>
+                  <th scope="col" className="field-label">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                {bom.map((row, i) => (
+                  <tr key={row.item} className="fill-in" style={{ '--i': i } as React.CSSProperties}>
+                    <td>
+                      <span className="balloon balloon-sm">{row.item}</span>
+                    </td>
+                    <td className="qty">{row.qty}</td>
+                    <td>
+                      {row.description}
+                      <a href={row.ref.href} className="tech text-link block mt-0.5 text-[0.8rem] muted">
+                        {row.ref.label}
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Title block, bottom right as on a drawing */}
+          <div className="order-4 lg:col-span-8">
+            <div
+              className="title-block grid-cols-2 sm:grid-cols-3 fill-in"
+              style={{ '--i': bom.length } as React.CSSProperties}
+            >
+              {titleBlock.map((cell) => (
+                <div key={cell.label} className={cell.status ? 'status' : undefined}>
+                  <div className="field-label">{cell.label}</div>
+                  <div className="value mt-1 text-[0.95rem] leading-snug">{cell.value}</div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

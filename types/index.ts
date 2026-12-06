@@ -57,3 +57,11 @@ export interface SiteConfig {
   animationsEnabled: boolean;
 }
 
+
+/** One row of the hero parts list; `ref.href` points at the section that backs it. */
+export interface BomItem {
+  item: number;
+  qty: string;
+  description: string;
+  ref: { label: string; href: string };
+}

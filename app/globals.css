@@ -1,90 +1,383 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Helvetica Neue', sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-tech: var(--font-b612), ui-sans-serif, system-ui, sans-serif;
 }
 
+/*
+ * Drawing-set palette. Light mode is a plotted sheet on drafting film;
+ * dark mode is a CAD model-space viewport. Redline is used the way a
+ * reviewer's red pen is: sparingly, to mark what matters.
+ */
 :root {
-  /* Light theme colors */
-  --bg-page: #f5f5f7;
-  --bg-card: #ffffff;
-  --bg-muted: #f2f3f7;
-  --text-main: #111827;
-  --text-muted: #6b7280;
-  --border-subtle: #e5e7eb;
-
-  --accent-primary: #012169;
-  --accent-primary-soft: #b9d9eb;
-  --accent-secondary: #8c1d40;
-
-  --btn-primary-bg: var(--accent-primary);
-  --btn-primary-text: #ffffff;
-  --btn-secondary-bg: transparent;
-  --btn-secondary-border: var(--accent-primary);
-  --btn-secondary-text: var(--accent-primary);
-
-  /* Hero-specific variables */
-  --hero-bg: var(--bg-page);
-  --hero-text-main: var(--text-main);
-  --hero-text-muted: var(--text-muted);
-  --hero-accent: #012169;
+  --paper: #f3f5f7;
+  --ink: #1c2228;
+  --ink-2: #4a5561;
+  --line: #a3adb7;
+  --wash: #e5e9ed;
+  --redline: #c8102e;
+  --on-ink: #f3f5f7;
+  color-scheme: light;
 }
 
 .dark {
-  /* Dark theme colors */
-  --bg-page: #0d1117;
-  --bg-card: #161b22;
-  --bg-muted: #111827;
-  --text-main: #f9fafb;
-  --text-muted: #e5e7eb;
-  --border-subtle: #1f2933;
-
-  --accent-primary: #4e8ef7;
-  --accent-primary-soft: #1f3b66;
-  --accent-secondary: #e58f8f;
-
-  --btn-primary-bg: var(--accent-primary);
-  --btn-primary-text: #ffffff;
-  --btn-secondary-bg: transparent;
-  --btn-secondary-border: var(--accent-primary);
-  --btn-secondary-text: var(--accent-primary);
-
-  /* Hero-specific variables for dark mode */
-  --hero-bg: #0d1117;
-  --hero-text-main: #f9fafb;
-  --hero-text-muted: #e5e7eb;
-  --hero-accent: #4e8ef7;
+  --paper: #1d232a;
+  --ink: #e8ecef;
+  --ink-2: #a9b4be;
+  --line: #4c5966;
+  --wash: #262e36;
+  --redline: #ff6b6b;
+  --on-ink: #1d232a;
+  color-scheme: dark;
 }
 
-/* Global scale: ~94% of default (15px root) for denser, easier reading */
+@layer base {
 html {
-  font-size: 93.75%;
-}
-
-* {
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--bg-page);
-  color: var(--text-main);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Hero fade-in animation */
-@keyframes heroFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+section[id],
+[id^='exp-'],
+[id^='project-'] {
+  scroll-margin-top: 5.5rem;
 }
 
-.hero-fade-in {
-  animation: heroFadeIn 600ms ease-out forwards;
+:focus-visible {
+  outline: 2px solid var(--redline);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--redline);
+  color: #ffffff;
+}
+}
+
+@layer components {
+/* ---------- Type ---------- */
+
+.display {
+  font-stretch: 72%;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+
+.heading {
+  font-stretch: 80%;
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+}
+
+.tech {
+  font-family: var(--font-tech);
+  letter-spacing: 0.01em;
+}
+
+/* Drafting convention letters title-block field names in capitals. */
+.field-label {
+  font-family: var(--font-tech);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+/* ---------- Links and buttons ---------- */
+
+.text-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 150ms ease, color 150ms ease;
+}
+
+.text-link:hover {
+  color: var(--redline);
+  text-decoration-color: var(--redline);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1.5px solid var(--ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.btn-solid {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.btn-solid:hover {
+  background: var(--redline);
+  border-color: var(--redline);
+  color: #ffffff;
+}
+
+.btn-outline {
+  color: var(--ink);
+}
+
+.btn-outline:hover {
+  border-color: var(--redline);
+  color: var(--redline);
+}
+
+/* ---------- Drawing furniture ---------- */
+
+/* Item balloon: the circled number that ties a part to the parts list. */
+.balloon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--font-tech);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.balloon-sm {
+  width: 1.375rem;
+  height: 1.375rem;
+  font-size: 0.625rem;
+}
+
+.rule {
+  border-top: 1px solid var(--line);
+}
+
+.dash-list {
+  list-style: none;
+  padding: 0;
+}
+
+.dash-list li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.dash-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.625rem;
+  border-top: 1.5px solid var(--line);
+}
+
+/* ---------- Sheet (hero) ---------- */
+
+.sheet {
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.sheet-line {
+  position: absolute;
+  background: var(--ink);
+}
+
+.sheet-line.top,
+.sheet-line.bottom {
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform-origin: left;
+}
+
+.sheet-line.left,
+.sheet-line.right {
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform-origin: top;
+}
+
+.sheet-line.top { top: 0; }
+.sheet-line.bottom { bottom: 0; transform-origin: right; }
+.sheet-line.left { left: 0; transform-origin: bottom; }
+.sheet-line.right { right: 0; }
+
+.zone {
+  position: absolute;
+  font-family: var(--font-tech);
+  font-size: 0.625rem;
+  color: var(--ink-2);
+  line-height: 1;
+}
+
+.zone-tick {
+  position: absolute;
+  background: var(--line);
+}
+/* ---------- Parts list and title block ---------- */
+
+.parts-list {
+  width: 100%;
+  border: 1.5px solid var(--ink);
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.parts-list caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: 0.5rem;
+}
+
+.parts-list th,
+.parts-list td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.parts-list thead th {
+  background: var(--wash);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.parts-list tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.parts-list .qty {
+  font-family: var(--font-tech);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.parts-list tbody tr {
+  transition: background-color 150ms ease;
+}
+
+.parts-list tbody tr:hover {
+  background: var(--wash);
+}
+
+.title-block {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1.5px solid var(--ink);
+}
+
+.title-block > div {
+  padding: 0.6rem 0.75rem;
+  background: var(--paper);
+}
+
+.title-block .status {
+  outline: 2px solid var(--redline);
+  outline-offset: -2px;
+}
+
+.title-block .status .value {
+  color: var(--redline);
+  font-weight: 700;
+}
+
+/* ---------- Section layout ---------- */
+
+.entries > * {
+  padding-block: 2rem;
+}
+
+.entries > *:first-child {
+  padding-top: 0;
+}
+
+.entries > * + * {
+  border-top: 1px solid var(--line);
+}
+
+.spec > div {
+  padding-block: 0.85rem;
+}
+
+.spec > div + div {
+  border-top: 1px solid var(--line);
+}
+
+/* Process flow: balloons joined by a leader line. */
+.flow > li {
+  position: relative;
+  padding-bottom: 2rem;
+}
+
+.flow > li:last-child {
+  padding-bottom: 0;
+}
+
+.flow > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(0.875rem - 0.75px);
+  top: 2.25rem;
+  bottom: 0.5rem;
+  border-left: 1.5px solid var(--line);
+}
+
+.section-rule {
+  border-top: 1px solid var(--line);
+}
+}
+
+/* One orchestrated load: frame draws, then the parts list fills in. */
+@keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes settle { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.sheet-line.top { animation: draw-x 500ms cubic-bezier(0.65, 0, 0.35, 1) both; }
+.sheet-line.right { animation: draw-y 400ms 400ms cubic-bezier(0.65, 0, 0.35, 1) both; }
+.sheet-line.bottom { animation: draw-x 500ms 700ms cubic-bezier(0.65, 0, 0.35, 1) both; }
+.sheet-line.left { animation: draw-y 400ms 1050ms cubic-bezier(0.65, 0, 0.35, 1) both; }
+
+.fill-in {
+  animation: settle 380ms calc(500ms + var(--i, 0) * 90ms) ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
