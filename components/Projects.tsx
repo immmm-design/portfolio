@@ -162,7 +162,7 @@ export default function Projects() {
         >
           Additional Technical Work
         </motion.h3>
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className={`grid gap-4 ${additionalProjects.length > 1 ? 'sm:grid-cols-2' : 'max-w-3xl'}`}>
           {additionalProjects.map((mini, index) => (
             <motion.div
               key={mini.id}

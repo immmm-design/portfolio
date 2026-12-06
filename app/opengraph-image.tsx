@@ -6,7 +6,7 @@ export const contentType = 'image/png';
 
 const proofPoints = [
   '10 factories evaluated in China',
-  'LLM prototype deployed',
+  'LLM app deployed',
   'U.S. provisional patent filed',
 ];
 

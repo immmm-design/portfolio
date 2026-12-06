@@ -9,9 +9,9 @@ export const projects: Project[] = [
     tags: ['AI Product', 'LLM Evaluation', 'Consumer Software'],
     status: 'Live prototype',
     description: [
-      'Cardholders leave benefits unused because the details are buried in dense issuer guides. PerkPulse turns those guides into structured benefits data and a short list of monthly actions.',
-      'Built and deployed the LLM prototype in Next.js, TypeScript, and Supabase PostgreSQL, with two GPT-4o-mini workflows, confidence ratings, human review, and fallback logic.',
-      'Scored **20/20 valid parser outputs** and **28/30 correct category detections** in controlled tests.',
+      'Cardholders leave benefits unused because the details are buried in dense issuer guides. PerkPulse turns each guide into **13 structured fields** and a short list of monthly actions.',
+      'Built and deployed it **solo with Claude Code** on Next.js, TypeScript, and Supabase PostgreSQL, with automated GitHub-to-Vercel CI/CD releases.',
+      'Reached **20/20 valid outputs** and **28/30 correct category detections** in controlled tests by adding schema-constrained JSON, confidence ratings, human review, and fallback logic to 2 GPT-4o-mini workflows.',
     ],
     link: 'https://perk-pulse-zeta.vercel.app/',
     linkText: 'View Live Prototype',
@@ -39,7 +39,7 @@ export const projects: Project[] = [
     description: [
       'Proposed the rover concept and **led the four-person team** from system requirements through prototyping and testing, targeting 16 Psyche: near-zero gravity, no atmosphere, metallic dust terrain.',
       'Owned the full electrical subsystem from power distribution to motor control, and enabled 360-degree turns without reversing through independent wheel speed and direction control.',
-      'Resolved a design risk raised in **NASA Psyche mentor review** by replacing hydraulic actuation with vacuum-compatible springs.',
+      'Resolved a design risk from **NASA Psyche mentor review** by replacing hydraulic actuation with vacuum-compatible springs.',
     ],
     link: 'https://psyche.ssl.berkeley.edu/get-involved/capstone-projects/capstone-projects-tungsten-class/robotic-explorer-for-hypothesized-surfaces-asu-f/',
     linkText: 'View Project Details',
@@ -53,12 +53,5 @@ export const additionalProjects: MiniProject[] = [
     description:
       'Arduino-based hat with temperature and humidity sensors, a custom Cadence PCB, and threshold alerts for outdoor workers. Early survey feedback showed initial interest.',
     tags: ['Embedded Systems', 'PCB Design'],
-  },
-  {
-    id: 'algo-trading',
-    title: 'Algorithmic Trading System',
-    description:
-      'Automated BTC/ETH futures pipeline on Google Cloud covering market data ingestion, signal generation, risk controls, and order execution.',
-    tags: ['Python', 'Cloud'],
   },
 ];

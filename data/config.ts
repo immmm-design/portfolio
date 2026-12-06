@@ -4,7 +4,7 @@ export const siteConfig: SiteConfig = {
   name: 'Ivan Makarenko',
   title: 'Ivan Makarenko · Technical Product Manager',
   description:
-    'Robotics engineer and Columbia M.S. Technology Management candidate who evaluated 10 factories in China for U.S. customers including Toyota USA, deployed an LLM prototype, and filed a U.S. provisional patent application.',
+    'Product manager and robotics engineer who evaluated 10 factories in China for U.S. customers including Toyota USA, built and deployed an LLM app with Claude Code, and filed a U.S. provisional patent application for a hardware product.',
   email: 'ivan.makarenko2001@gmail.com',
   phone: '(623) 309-6780',
   location: 'New York, NY',

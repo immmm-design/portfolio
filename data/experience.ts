@@ -12,7 +12,8 @@ export const experiences: Experience[] = [
     bullets: [
       'Evaluated **10 automated factories** in China on site for production capability, process controls, manufacturability, and supplier risk, inspecting casting, forging, machining, and laser cutting against engineering drawings.',
       'Translated requirements from **3 U.S. customers** (Mainspring Energy, Toyota USA, Rough Country) into prioritized technical issues, risks, and next steps for cross-functional engineering, quality, and sourcing teams.',
-      'Presented each factory recommendation to **customers and senior product leadership**, backed by supplier evaluations, quality reports, and product-testing observations.',
+      'Coordinated product validation and supplier performance reviews on existing customer programs to **protect key accounts**.',
+      'Presented each factory recommendation to **customers and senior product leadership**, backed by supplier evaluations, quality reports, product-testing observations, and recurring progress reports.',
     ],
   },
   {
@@ -23,8 +24,8 @@ export const experiences: Experience[] = [
     startDate: '2019-06',
     endDate: '2025-12',
     bullets: [
-      'Led **10+ software, web, and analytics products** for construction, legal, and retail businesses from client discovery and requirements through delivery and iteration.',
-      'Grew a referral-based practice to **20+ clients on recurring retainers** as their primary contact for requirements and delivery.',
+      'Took **10+ software, web, and analytics products** for startup, construction, legal, and retail clients from discovery through delivery and iteration across 3+ years of technical product and program work.',
+      'Planned roadmaps with **20+ retainer clients** as their primary point of contact for requirements and delivery.',
     ],
   },
   {

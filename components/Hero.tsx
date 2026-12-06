@@ -135,7 +135,7 @@ export default function Hero() {
               color: 'var(--hero-text-muted)',
             }}
           >
-            Robotics engineer turned technical PM for hardware, manufacturing, and AI-enabled products. I&apos;ve evaluated 10 factories across China for U.S. customers including Toyota USA, deployed an LLM prototype, and filed a U.S. provisional patent application.
+            Robotics engineer turned technical PM for hardware, manufacturing, and AI-enabled products. I&apos;ve evaluated 10 factories across China for U.S. customers including Toyota USA, built and deployed an LLM app, and filed a U.S. provisional patent application.
           </p>
 
           {/* Logistics line: the three things a recruiter checks first */}

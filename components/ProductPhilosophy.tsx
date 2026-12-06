@@ -83,7 +83,7 @@ export default function ProductPhilosophy() {
     {
       title: 'Validate',
       description:
-        'Test assumptions with prototypes, evaluations, and expert feedback. On the NASA Psyche capstone, mentor review killed our hydraulic design; the vacuum-compatible spring system came out of that loop. On PerkPulse, controlled tests scored the parser 20/20 on valid outputs.',
+        'Test assumptions with prototypes, evaluations, and expert feedback. On the NASA Psyche capstone, mentor review killed our hydraulic design; the vacuum-compatible spring system came out of that loop. On PerkPulse, adding schema-constrained JSON, confidence ratings, and fallback logic took controlled tests to 20/20 valid outputs.',
     },
     {
       title: 'Deliver',

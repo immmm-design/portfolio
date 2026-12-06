@@ -51,7 +51,7 @@ export default function About() {
 
           <div className="space-y-4 leading-relaxed text-lg" style={{ color: 'var(--text-muted)' }}>
             <p>
-              I&apos;m looking for <strong style={{ color: 'var(--text-main)' }}>Technical Product Manager roles in robotics, hardware, manufacturing, and AI-enabled products</strong>, starting after I finish my M.S. at Columbia in December 2026.
+              I&apos;m looking for <strong style={{ color: 'var(--text-main)' }}>Technical Product Manager roles in robotics, hardware, manufacturing, and AI-enabled products</strong>, starting January 2027 after I finish my M.S. at Columbia.
             </p>
 
             <p className="text-base" style={{ color: 'var(--text-muted)' }}>

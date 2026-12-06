@@ -78,7 +78,7 @@ export default function Contact() {
             AI-enabled products? I&apos;d like to hear from you.
           </p>
           <p className="text-sm mb-12 font-medium" style={{ color: 'var(--text-main)' }}>
-            Available from December 2026 · New York, NY · Open to relocation
+            Available from January 2027 · New York, NY · Open to relocation
           </p>
 
           <motion.div
