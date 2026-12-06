@@ -33,6 +33,8 @@ portfolio/
 ├── app/
 │   ├── layout.tsx          # Root layout with metadata
 │   ├── page.tsx            # Main page component
+│   ├── icon.tsx            # Generated monogram favicon
+│   ├── opengraph-image.tsx # Generated link-preview card
 │   └── globals.css         # Global styles
 ├── components/
 │   ├── Navigation.tsx      # Sticky nav with smooth scroll
@@ -46,6 +48,7 @@ portfolio/
 │   ├── Contact.tsx         # Contact section
 │   ├── ThemeToggle.tsx     # Light/dark switch
 │   ├── useTheme.ts         # Shared theme subscription
+│   ├── RichText.tsx        # **bold** markup for key figures in data strings
 │   └── Footer.tsx          # Footer
 ├── data/
 │   ├── config.ts           # Site configuration
@@ -103,6 +106,8 @@ All content is stored in the `data/` folder as TypeScript files. To update:
 3. **Projects**: Add/edit projects in `data/projects.ts`
 4. **Skills**: Modify skill groups in `data/skills.ts`
 5. **Education**: Update degrees in `data/education.ts`
+
+Wrap a phrase in `**double asterisks**` inside an experience or project bullet to emphasize it. Use it sparingly, on the one figure per bullet a reader should catch while skimming.
 
 ### Updating the Resume
 

@@ -83,7 +83,7 @@ export default function ProductPhilosophy() {
     {
       title: 'Validate',
       description:
-        'Test assumptions with prototypes, evaluations, and expert feedback. On the NASA Psyche capstone, mentor review killed our hydraulic design; the vacuum-compatible spring system came out of that loop. PerkPulse shipped only after scoring 20/20 on parser outputs in controlled tests.',
+        'Test assumptions with prototypes, evaluations, and expert feedback. On the NASA Psyche capstone, mentor review killed our hydraulic design; the vacuum-compatible spring system came out of that loop. On PerkPulse, controlled tests scored the parser 20/20 on valid outputs.',
     },
     {
       title: 'Deliver',
@@ -96,7 +96,7 @@ export default function ProductPhilosophy() {
     <section
       id="philosophy"
       className="py-14 lg:py-20"
-      style={{ backgroundColor: 'var(--bg-page)' }}
+      style={{ backgroundColor: 'var(--bg-muted)' }}
       ref={ref}
     >
       <div className="max-w-5xl mx-auto px-6 lg:px-8">

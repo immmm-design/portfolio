@@ -3,6 +3,8 @@ export interface Experience {
   company: string;
   role: string;
   location: string;
+  /** Optional working arrangement shown next to the location, e.g. remote to on-site. */
+  arrangement?: string;
   startDate: string;
   endDate: string;
   bullets: string[];

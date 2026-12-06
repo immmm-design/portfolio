@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { projects, additionalProjects } from '@/data/projects';
+import RichText from './RichText';
 
 export default function Projects() {
   const ref = useRef(null);
@@ -19,7 +20,7 @@ export default function Projects() {
           className="text-3xl lg:text-5xl font-bold mb-6"
           style={{ color: 'var(--text-main)' }}
         >
-          Featured Work
+          Featured Projects
         </motion.h2>
 
         <motion.p
@@ -29,8 +30,8 @@ export default function Projects() {
           className="text-lg mb-12 lg:mb-16 max-w-3xl"
           style={{ color: 'var(--text-muted)' }}
         >
-          An evaluated AI prototype, a patent-pending hardware product, and an
-          asteroid rover capstone.
+          A tested LLM product, a patent-pending consumer device, and a
+          NASA-mentored rover.
         </motion.p>
 
         {/* Project cards */}
@@ -46,7 +47,7 @@ export default function Projects() {
                 scale: 1.02,
                 transition: { duration: 0.3, ease: 'easeOut' }
               }}
-              className="group relative overflow-hidden rounded-2xl p-6 lg:p-8 cursor-pointer border flex flex-col h-full"
+              className="group relative overflow-hidden rounded-2xl p-6 lg:p-8 border flex flex-col h-full"
               style={{
                 backgroundColor: 'var(--bg-card)',
                 borderColor: 'var(--border-subtle)',
@@ -74,26 +75,13 @@ export default function Projects() {
                     'radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in srgb, var(--accent-primary) 9%, transparent), transparent 70%)',
                 }}
               />
-              {/* Tags */}
-              <div className="flex flex-wrap gap-2 mb-4">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1 text-xs font-medium rounded-full"
-                    style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-muted)' }}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
               {/* Title */}
               <h3 className="text-xl lg:text-2xl font-bold mb-2 transition-colors" style={{ color: 'var(--text-main)' }}>
                 {project.title}
               </h3>
 
               {/* Role & Context */}
-              <p className="text-sm font-medium mb-2" style={{ color: 'var(--text-main)' }}>
+              <p className="text-sm font-medium mb-1" style={{ color: 'var(--text-main)' }}>
                 {project.role}
               </p>
               <p className="text-sm mb-3" style={{ color: 'var(--text-muted)' }}>{project.context}</p>
@@ -109,7 +97,7 @@ export default function Projects() {
               )}
 
               {/* Description */}
-              <ul className="space-y-2 mb-6 flex-1">
+              <ul className="space-y-2 mb-5 flex-1">
                 {project.description.map((desc, descIndex) => (
                   <li
                     key={descIndex}
@@ -117,10 +105,23 @@ export default function Projects() {
                     style={{ color: 'var(--text-muted)' }}
                   >
                     <span className="inline-block w-1.5 h-1.5 rounded-full mt-1.5 mr-2 flex-shrink-0" style={{ backgroundColor: 'var(--accent-primary-soft)' }} />
-                    <span>{desc}</span>
+                    <span><RichText text={desc} /></span>
                   </li>
                 ))}
               </ul>
+
+              {/* Tags */}
+              <div className="flex flex-wrap gap-2 mb-4">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-2.5 py-0.5 text-xs font-medium rounded-full"
+                    style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-muted)' }}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
 
               {/* Link */}
               {project.link && (

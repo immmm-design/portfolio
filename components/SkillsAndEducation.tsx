@@ -15,7 +15,6 @@ function formatDate(dateStr: string): string {
 const schoolLogos: Record<string, { logo: string; width: number; height: number }> = {
   columbia: { logo: '/logos/columbia.jpg', width: 72, height: 72 },
   asu: { logo: '/logos/asu.png', width: 72, height: 72 },
-  lfa: { logo: '/logos/lfa.jpg', width: 72, height: 72 },
 };
 
 export default function SkillsAndEducation() {
@@ -112,7 +111,7 @@ export default function SkillsAndEducation() {
               className="text-base mb-8"
               style={{ color: 'var(--text-muted)' }}
             >
-              Boarding school → engineering → product strategy.
+              Engineering foundation, product management focus.
             </motion.p>
 
             <div className="space-y-4">

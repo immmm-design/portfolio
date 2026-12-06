@@ -7,8 +7,8 @@ import AnimatedCounter from './AnimatedCounter';
 const stats = [
   { target: 10, suffix: '', label: 'Automated factories evaluated in China' },
   { target: 20, suffix: '+', label: 'Clients served in consulting practice' },
-  { target: 30, suffix: '%', label: 'Faster design cycles at ADD' },
-  { target: 90, suffix: '', label: 'Legacy schematics reviewed at Stantec' },
+  { target: 30, suffix: '%', label: 'Shorter design cycles at Addictive Desert Designs' },
+  { target: 90, suffix: '', label: 'Legacy schematics audited at Stantec' },
 ];
 
 export default function StatsBand() {

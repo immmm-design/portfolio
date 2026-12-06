@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { experiences } from '@/data/experience';
+import RichText from './RichText';
 
 function formatDate(dateStr: string): string {
   if (dateStr === 'Present') return 'Present';
@@ -19,7 +20,7 @@ export default function Experience() {
 
   return (
     <section id="experience" className="py-14 lg:py-20" style={{ backgroundColor: 'var(--bg-muted)' }} ref={ref}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-6 lg:px-8">
         <motion.h2
           initial={{ opacity: 0, y: 20, scale: 0.95 }}
           animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
@@ -74,7 +75,10 @@ export default function Experience() {
                     <p className="text-lg font-medium mb-1" style={{ color: 'var(--text-main)' }}>
                       {exp.company}
                     </p>
-                    <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{exp.location}</p>
+                    <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+                      {exp.location}
+                      {exp.arrangement && <> · {exp.arrangement}</>}
+                    </p>
                   </div>
                   <div className="mt-2 lg:mt-0 text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
                     {formatDate(exp.startDate)} – {formatDate(exp.endDate)}
@@ -89,7 +93,7 @@ export default function Experience() {
                       style={{ color: 'var(--text-muted)' }}
                     >
                       <span className="inline-block w-1.5 h-1.5 rounded-full mt-2 mr-3 flex-shrink-0" style={{ backgroundColor: 'var(--accent-primary-soft)' }} />
-                      <span>{bullet}</span>
+                      <span><RichText text={bullet} /></span>
                     </li>
                   ))}
                 </ul>

@@ -100,7 +100,7 @@ export default function Hero() {
         }}
       >
         <div className="flex flex-col items-center justify-center text-center">
-          {/* Overline: primary role label */}
+          {/* Overline: name and target role, so a recruiter knows whose page this is */}
           <div
             className="mb-4 tracking-wider uppercase font-semibold"
             style={{
@@ -109,7 +109,7 @@ export default function Hero() {
               color: 'var(--hero-accent)',
             }}
           >
-            Technical Product Management · Robotics &amp; Manufacturing · AI-Enabled Products
+            {siteConfig.name} · Technical Product Manager
           </div>
 
           {/* Main Headline */}
@@ -135,10 +135,10 @@ export default function Hero() {
               color: 'var(--hero-text-muted)',
             }}
           >
-            Robotics engineer turned technical PM. I evaluated 10 factories in China for U.S. customers including Toyota USA, deployed an LLM prototype, and filed a U.S. provisional patent application. I finish my M.S. in Technology Management at Columbia University in December 2026.
+            Robotics engineer turned technical PM for hardware, manufacturing, and AI-enabled products. I&apos;ve evaluated 10 factories across China for U.S. customers including Toyota USA, deployed an LLM prototype, and filed a U.S. provisional patent application.
           </p>
 
-          {/* Location line */}
+          {/* Logistics line: the three things a recruiter checks first */}
           <p
             className="mb-6"
             style={{
@@ -147,13 +147,13 @@ export default function Hero() {
               color: 'var(--hero-text-muted)',
             }}
           >
-            New York, NY · Open to relocation
+            Columbia M.S., December 2026 · New York, NY · Open to relocation
           </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-6 w-full sm:w-auto">
             <button
-              onClick={() => scrollToSection('#projects')}
+              onClick={() => scrollToSection('#experience')}
               className="w-full sm:w-auto px-7 py-3 font-semibold rounded-full transition-all hover:shadow-lg hover:brightness-110"
               style={{
                 backgroundColor: 'var(--hero-accent)',

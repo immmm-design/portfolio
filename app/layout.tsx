@@ -16,6 +16,11 @@ export const metadata: Metadata = {
     siteName: "Ivan Makarenko",
     type: "profile",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+  },
 };
 
 const personJsonLd = {
@@ -25,6 +30,7 @@ const personJsonLd = {
   jobTitle: "Technical Product Manager",
   description: siteConfig.description,
   url: siteUrl,
+  image: `${siteUrl}/me-photo.jpg`,
   email: `mailto:${siteConfig.email}`,
   telephone: siteConfig.phone,
   address: {

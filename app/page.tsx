@@ -18,8 +18,8 @@ export default function Home() {
       <Navigation />
       <Hero />
       <StatsBand />
-      <Projects />
       <Experience />
+      <Projects />
       <ProductPhilosophy />
       <About />
       <SkillsAndEducation />

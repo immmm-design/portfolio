@@ -7,9 +7,10 @@ import { siteConfig } from '@/data/config';
 import ThemeToggle from './ThemeToggle';
 
 const navLinks = [
-  { name: 'Work', href: '#projects' },
   { name: 'Experience', href: '#experience' },
+  { name: 'Projects', href: '#projects' },
   { name: 'About', href: '#about' },
+  { name: 'Education', href: '#education' },
   { name: 'Contact', href: '#contact' },
 ];
 

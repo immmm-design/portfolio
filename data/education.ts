@@ -19,13 +19,4 @@ export const education: Education[] = [
     endDate: '2024-12',
     note: 'Focus: Electrical Engineering and Mechatronics.',
   },
-  {
-    id: 'lfa',
-    institution: 'Lake Forest Academy',
-    degree: 'High School Diploma',
-    location: 'Lake Forest, IL',
-    startDate: '2017-07',
-    endDate: '2020-05',
-    note: 'Varsity swimming captain, three years on the team.',
-  },
 ];
