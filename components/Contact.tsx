@@ -58,8 +58,8 @@ export default function Contact() {
           <div>
             <h2 className="display text-[clamp(2.4rem,5vw,3.5rem)]">Let&apos;s talk</h2>
             <p className="muted mt-4 max-w-[40ch] text-[1.05rem]">
-              Hiring a technical product manager for robotics, hardware, or AI-enabled products?
-              I&apos;d like to hear from you.
+              Hiring for a product, program, or other role in robotics, hardware, manufacturing, or
+              AI? I&apos;d like to hear from you.
             </p>
             <p className="subtle mt-2 text-sm">Available January 2027. New York, NY, open to relocation.</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">

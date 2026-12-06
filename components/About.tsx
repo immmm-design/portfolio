@@ -22,11 +22,13 @@ export default function About() {
           <div className="card p-6" style={{ borderColor: 'color-mix(in srgb, var(--accent) 45%, var(--border))' }}>
             <p className="eyebrow accent-text">What I&apos;m looking for</p>
             <p className="mt-2 text-[1.05rem] font-medium">
-              Technical Product Manager roles in robotics, hardware, manufacturing, and AI-enabled
-              products.
+              Product roles in robotics, hardware, manufacturing, and AI, with technical product
+              management as my main focus.
             </p>
             <p className="muted mt-2 text-[0.95rem]">
-              Starting January 2027 after my M.S. at Columbia. Based in New York and open to relocation.
+              Also open to program management and other roles where engineering depth and customer
+              focus both matter. Starting January 2027 after my M.S. at Columbia. Based in New York
+              and open to relocation.
             </p>
           </div>
           <div className="card p-6">

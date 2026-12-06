@@ -58,7 +58,7 @@ export default async function OpengraphImage() {
               }}
             >
               <div style={{ width: 12, height: 12, borderRadius: 999, background: '#3fb950' }} />
-              Open to TPM roles from January 2027
+              Open to new roles from January 2027
             </div>
           </div>
         </div>

@@ -25,7 +25,7 @@ export default function Hero() {
               style={{ ...delay(0), background: 'var(--surface)', border: '1px solid var(--border)' }}
             >
               <span className="h-2 w-2 rounded-full" style={{ background: '#3fb950' }} aria-hidden />
-              Open to Technical PM roles from January 2027
+              Open to new roles from January 2027
             </p>
 
             <h1 className="display rise mt-6 text-[clamp(3rem,7.2vw,5.5rem)]" style={delay(1)}>
