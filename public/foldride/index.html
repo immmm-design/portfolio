@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FoldRide Pro | Ivan Makarenko</title>
+<meta name="description" content="FoldRide Pro is an electric skateboard that folds in half and rides in its own backpack. Watch the prototype demo and contact the founder, Ivan Makarenko.">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:title" content="FoldRide Pro">
+<meta property="og:description" content="An electric skateboard that folds in half and rides in its own backpack. Contact the founder, Ivan Makarenko.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://portfolio1-zeta-olive.vercel.app/foldride/poster.jpg">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1220'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%233BA3FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  /* Layout: one column on a phone (headline, film, then the contact card); from 900px the contact card sits beside the film.
+     One look, the navy of the FoldRide pitch deck, on purpose. */
+  :root {
+    color-scheme: dark;
+    --navy: #0B1220;      /* page */
+    --panel: #131C2B;     /* cards */
+    --line: #223250;      /* hairlines */
+    --ink: #FFFFFF;       /* headings */
+    --mist: #DCE5F0;      /* body text */
+    --muted: #9FB0C5;     /* secondary text */
+    --blue: #3BA3FF;      /* the one accent */
+    --blue-ink: #06101F;  /* text on the accent */
+    --font: "Inter", Arial, "Helvetica Neue", Helvetica, sans-serif;
+    --radius: 18px;
+  }
+  html { background: var(--navy); }
+  *, *::before, *::after { box-sizing: border-box; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--navy); color: var(--mist); font-family: var(--font); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding-block: 22px 36px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 28px; }
+
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .mark { color: var(--ink); font-weight: 800; font-size: 1.125rem; letter-spacing: -0.01em; }
+  .chip { display: inline-flex; align-items: center; min-height: 30px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+  .chip.next { border-color: var(--blue); color: var(--blue); }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+  .lead, .card { min-width: 0; display: flex; flex-direction: column; }
+  .lead { gap: 18px; }
+
+  .kicker { margin: 0; color: var(--blue); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; }
+  h1 { margin: 0; color: var(--ink); font-size: clamp(1.75rem, 6.4vw, 2.75rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { margin: 0; color: var(--ink); font-size: 1.375rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; }
+
+  .film { margin: 4px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .film video { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); background: #05080F; border: 1px solid var(--line); }
+  .film figcaption { color: var(--muted); font-size: 0.8125rem; }
+
+  .status { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border-radius: 14px; font: inherit; font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .12s ease, background-color .12s ease, border-color .12s ease; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--blue); color: var(--blue-ink); }
+  .btn.primary:hover { background: #63B6FF; }
+  .btn.ghost { background: transparent; color: var(--blue); border-color: var(--blue); }
+  .btn.ghost:hover { background: rgba(59, 163, 255, 0.10); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .lead .btn { align-self: flex-start; }
+
+  .card { gap: 18px; padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+  .who { display: flex; align-items: center; gap: 16px; }
+  .who img { width: 84px; height: 84px; flex: none; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); background: var(--navy); }
+  .who div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .role { margin: 0; color: var(--blue); font-weight: 700; font-size: 0.9375rem; }
+  .creds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; color: var(--mist); font-size: 0.9375rem; }
+  .creds li { padding-left: 16px; position: relative; }
+  .creds li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+
+  .rows { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "lab copy" "val val"; align-items: center; column-gap: 12px; row-gap: 6px; padding: 12px 0 14px; border-bottom: 1px solid var(--line); }
+  .lab { grid-area: lab; color: var(--muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .val { grid-area: val; min-width: 0; color: var(--ink); font-size: clamp(0.9375rem, 4.4vw, 1.0625rem); font-weight: 600; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; text-decoration: none; -webkit-user-select: all; user-select: all; }
+  a.val:hover { text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: 3px; }
+  .copy { grid-area: copy; min-width: 84px; min-height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--navy); color: var(--ink); font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: border-color .12s ease, color .12s ease; }
+  .copy:hover { border-color: var(--blue); }
+  .copy.done { border-color: var(--blue); color: var(--blue); }
+  .card .btn.ghost { align-self: stretch; }
+
+  footer { color: var(--muted); font-size: 0.8125rem; border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 4px; }
+  footer p { margin: 0; max-width: 70ch; }
+
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+  @media (min-width: 900px) {
+    .wrap { padding-block: 36px 48px; gap: 36px; }
+    .grid { grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr); gap: 40px; }
+    .card { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); padding: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn, .copy { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="bar">
+    <span class="mark">FoldRide Pro</span>
+    <span class="chip">Patent pending</span>
+  </header>
+
+  <main class="grid">
+    <section class="lead" aria-labelledby="pitch">
+      <p class="kicker">The carry-on last mile</p>
+      <h1 id="pitch">An electric skateboard that folds in half and rides in its own backpack.</h1>
+
+      <figure class="film">
+        <video id="film" controls muted loop playsinline preload="metadata" poster="/foldride/poster.jpg" width="1280" height="720" aria-label="FoldRide Pro prototype demo film: the board folds, packs into its backpack and unfolds again">
+          <source src="/foldride/foldride-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption>Prototype demo, 20 seconds. A visualization of the CAD model. Timings are design targets.</figcaption>
+      </figure>
+
+      <ul class="status" aria-label="Where the project stands">
+        <li class="chip">3D CAD complete</li>
+        <li class="chip">Patent pending</li>
+        <li class="chip next">Prototype next</li>
+      </ul>
+
+      <a class="btn ghost" id="open-prototype" href="/foldride/prototype/index.html">
+        Open the live 3D prototype
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      </a>
+    </section>
+
+    <aside class="card" aria-labelledby="founder">
+      <p class="kicker">Get in touch</p>
+      <div class="who">
+        <img src="/foldride/ivan.jpg" alt="Ivan Makarenko" width="84" height="84">
+        <div>
+          <h2 id="founder">Ivan Makarenko</h2>
+          <p class="role">Founder and designer</p>
+        </div>
+      </div>
+
+      <ul class="creds">
+        <li>B.S. Robotics Engineering, Arizona State University</li>
+        <li>M.S. Technology Management, Columbia University</li>
+        <li>Sole inventor on the provisional patent application</li>
+      </ul>
+
+      <a class="btn primary" id="open-linkedin" href="https://www.linkedin.com/in/ivanmakarenko" target="_blank" rel="noopener">
+        Connect on LinkedIn
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      </a>
+
+      <div class="rows">
+        <div class="row">
+          <span class="lab">Email</span>
+          <button class="copy" id="copy-email" type="button" data-copy="email-text" data-value="ivan.makarenko2001@gmail.com" aria-label="Copy the email address">Copy</button>
+          <a class="val" id="email-text" href="mailto:ivan.makarenko2001@gmail.com?subject=FoldRide%20Pro">ivan.makarenko2001@<wbr>gmail.com</a>
+        </div>
+        <div class="row">
+          <span class="lab">Phone</span>
+          <button class="copy" id="copy-phone" type="button" data-copy="phone-text" data-value="+16233096780" aria-label="Copy the phone number">Copy</button>
+          <a class="val" id="phone-text" href="tel:+16233096780">+1 623 309 6780</a>
+        </div>
+      </div>
+      <a class="btn ghost" id="save-contact" href="/foldride/ivan-makarenko.vcf" download="Ivan Makarenko.vcf">Save to contacts</a>
+    </aside>
+  </main>
+
+  <footer>
+    <p>FoldRide Pro is at concept stage. Figures are design targets from the CAD model, not test results.</p>
+    <p>© 2026 Ivan Makarenko</p>
+  </footer>
+</div>
+
+<script>
+  // Copy buttons: write inside the click, and fall back to selecting the text when the clipboard is refused.
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    var label = btn.textContent, timer = null;
+    function selectText() {
+      var el = document.getElementById(btn.dataset.copy), range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    }
+    function show(text, ok) {
+      btn.textContent = text; btn.classList.toggle('done', ok);
+      clearTimeout(timer); timer = setTimeout(function () { btn.textContent = label; btn.classList.remove('done'); }, 2200);
+    }
+    btn.addEventListener('click', function () {
+      var value = btn.dataset.value;
+      try {
+        navigator.clipboard.writeText(value).then(function () { show('Copied', true); }, function () { selectText(); show('Selected', false); });
+      } catch (e) { selectText(); show('Selected', false); }
+    });
+  });
+
+  // The film starts muted on its own unless the visitor asked for less motion. If the browser refuses, the poster and controls stay.
+  (function () {
+    var film = document.getElementById('film');
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (film && !calm) { var p = film.play(); if (p && p.catch) p.catch(function () {}); }
+  })();
+</script>
+
+</body>
+</html>
