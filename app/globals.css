@@ -153,27 +153,6 @@
 
   .btn:disabled:active { transform: none; }
 
-  .btn[aria-pressed='true'] {
-    border-color: var(--accent);
-    color: var(--accent-text);
-  }
-
-  .field {
-    width: 100%;
-    min-height: 2.875rem;
-    padding: 0 0.95rem;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    /* 16px keeps iOS from zooming the page on focus. */
-    font-size: 1rem;
-    transition: border-color 160ms ease;
-  }
-
-  .field::placeholder { color: var(--subtle); }
-  .field:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
-
   .chip {
     display: inline-flex;
     align-items: center;
@@ -228,112 +207,17 @@
   }
 }
 
-/* ---------- Hero badge and robot arm ---------- */
+/* ---------- Hero ---------- */
 
-.badge-frame {
-  --badge-w: clamp(200px, 58vw, 260px);
-  position: relative;
-  width: calc(var(--badge-w) * 1.5);
-  margin-inline: auto;
-  /* Headroom for the forearm above, footprint for the base on the right. */
-  padding-top: calc(var(--badge-w) * 0.42);
-  padding-right: calc(var(--badge-w) * 0.5);
-  transition: padding 300ms var(--ease-out);
-}
-
-@media (min-width: 1024px) {
-  .badge-frame { --badge-w: clamp(250px, 22.5vw, 320px); }
-}
-
-.badge {
-  position: relative;
-  width: var(--badge-w);
-  box-shadow: var(--shadow);
-  /* The gripper holds the tab, so that is what the badge swings about. */
-  transform-origin: 50% -9px;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.badge-tab {
+.ripple-surface {
   position: absolute;
-  left: 50%;
-  bottom: 100%;
-  width: calc(var(--badge-w) * 0.115);
-  height: calc(var(--badge-w) * 0.062);
-  transform: translateX(-50%);
-  border-radius: 6px 6px 0 0;
-  /* Brushed clip, bright enough to see what the gripper is holding. */
-  background:
-    radial-gradient(circle at 50% 46%, var(--bg) 0 17%, transparent 19%),
-    linear-gradient(100deg, #8d96a1, #dfe4ea 38%, #a3acb7 62%, #c9d0d8);
-}
-
-.badge-canvas {
-  position: absolute;
-  z-index: 2;
-  top: -90px;
-  left: -130px;
-  width: calc(100% + 260px);
-  height: calc(100% + 170px);
-  opacity: 0;
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
-  transition: opacity 500ms ease;
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
 }
 
-.badge-frame[data-arm='on'] .badge-canvas,
-.badge-frame[data-arm='held'] .badge-canvas { opacity: 1; }
-
-.badge-frame[data-arm='held'] .badge { cursor: grab; will-change: transform; }
-.badge-frame[data-arm='held'] .badge[data-dragging] { cursor: grabbing; }
-
-/* Without WebGL there is no arm to make room for. */
-.badge-frame[data-arm='off'] { width: var(--badge-w); padding-top: 0; padding-right: 0; }
-
-.badge-hint {
-  position: absolute;
-  top: calc(100% + 0.9rem);
-  left: 0;
-  width: var(--badge-w);
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--subtle);
-  opacity: 0;
-  transition: opacity 400ms ease 500ms;
-}
-
-.badge-frame[data-arm='held'] .badge-hint { opacity: 1; }
-.badge-frame[data-dragged] .badge-hint { opacity: 0; transition-delay: 0ms; }
-
-/* ---------- Weld cell ---------- */
-
-/* A workshop is dark in either theme, so the stage does not follow it. */
-.weld-stage {
-  position: relative;
-  aspect-ratio: 1.2 / 1;
-  background: radial-gradient(90% 80% at 50% 40%, #171b21, #0b0d10);
-  border-bottom: 1px solid var(--border);
-}
-
-@media (min-width: 640px) { .weld-stage { aspect-ratio: 16 / 9; } }
-@media (min-width: 1024px) { .weld-stage { aspect-ratio: 2.08 / 1; } }
-
-.weld-stage canvas {
-  opacity: 0;
-  transition: opacity 600ms ease;
-}
-
-.weld-stage[data-ready] canvas { opacity: 1; }
-
-.weld-tip {
-  position: absolute;
-  left: 1.25rem;
-  top: 1.1rem;
-  font-size: 0.85rem;
-  color: #8f98a5;
-  pointer-events: none;
-}
+.ripple-surface canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* One entrance for the hero; everything else stays put. */
 @keyframes rise {
@@ -693,9 +577,20 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   transform-origin: 0 50%;
 }
 
+/* The dot is drawn by ::before; the button around it covers its share of the line. */
 .process-stop {
   position: absolute;
-  left: calc(var(--column) / 2 + var(--i) * var(--step));
+  left: calc(var(--column) / 2 + (var(--i) - 0.5) * var(--step));
+  bottom: 0;
+  width: var(--step);
+  height: 3.1rem;
+  cursor: pointer;
+}
+
+.process-stop::before {
+  content: '';
+  position: absolute;
+  left: 50%;
   bottom: 1.5rem;
   width: 12px;
   height: 12px;
@@ -703,10 +598,16 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   border-radius: 999px;
   border: 2px solid var(--border);
   background: var(--bg);
-  transition: background-color 200ms ease, border-color 200ms ease;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms var(--ease-out);
 }
 
-.process-stop[data-passed] { background: var(--accent); border-color: var(--accent); }
+.process-stop[data-passed]::before { background: var(--accent); border-color: var(--accent); }
+
+@media (hover: hover) and (pointer: fine) {
+  .process-stop:hover::before { border-color: var(--accent); transform: scale(1.45); }
+}
+
+.process-stop:active::before { transform: scale(1.2); }
 
 .process-part {
   position: absolute;
@@ -770,27 +671,6 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .process-card[data-active] { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
 }
 
-/* Swim lane. The gradient stands in until, or instead of, the canvas. */
-.pool {
-  position: relative;
-  overflow: hidden;
-  background:
-    linear-gradient(#052a40, #052a40) center / calc(100% - 68px) 10px no-repeat,
-    linear-gradient(90deg, #09577a, #107a9c);
-}
-
-.pool canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 500ms ease;
-  touch-action: pan-y;
-}
-
-.pool[data-ready] canvas { opacity: 1; }
-
 /* Case-study dialog */
 dialog.case-study {
   margin: auto;
@@ -842,6 +722,16 @@ dialog.demo-dialog[open]::backdrop { opacity: 1; transition-duration: 280ms; }
 }
 
 /* ---------- Transitions between states ---------- */
+
+.card-lift { transition: transform 220ms var(--ease-out), border-color 220ms ease, box-shadow 220ms ease; }
+
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+    box-shadow: var(--shadow);
+  }
+}
 
 .reveal-panel {
   display: grid;

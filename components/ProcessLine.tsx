@@ -194,7 +194,17 @@ export default function ProcessLine({ stages, requested, onStage }: ProcessLineP
       <span className="process-track" aria-hidden />
       <span className="process-done" aria-hidden />
       {stages.map((name, i) => (
-        <span key={name} className="process-stop" data-passed={t > i - 0.02 || undefined} style={{ '--i': i } as React.CSSProperties} aria-hidden />
+        // Pressing a dot, or the line near it, goes to that stage. The slider covers keyboards.
+        <button
+          key={name}
+          type="button"
+          tabIndex={-1}
+          className="process-stop"
+          aria-label={`Show ${name}`}
+          data-passed={t > i - 0.02 || undefined}
+          style={{ '--i': i } as React.CSSProperties}
+          onClick={() => goTo(i)}
+        />
       ))}
       <div className="process-part">
         <Part t={t} className="h-full w-full" />

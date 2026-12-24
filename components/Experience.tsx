@@ -23,8 +23,7 @@ function formatDate(dateStr: string): string {
 }
 
 export default function Experience() {
-  // The most recent role starts open; the rest stay compact until asked.
-  const [open, setOpen] = useState<Record<string, boolean>>({ [experiences[0].id]: true });
+  const [open, setOpen] = useState<Record<string, boolean>>({});
 
   return (
     <Section
@@ -37,7 +36,7 @@ export default function Experience() {
           const isOpen = !!open[exp.id];
           const panelId = `exp-${exp.id}-details`;
           return (
-            <li key={exp.id} className="card p-5 sm:p-7">
+            <li key={exp.id} className="card card-lift p-5 sm:p-7">
               <div className="flex gap-4 sm:gap-5">
                 <span
                   aria-hidden

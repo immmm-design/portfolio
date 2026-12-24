@@ -6,9 +6,9 @@ Portfolio site for Ivan Makarenko, a robotics engineer turned technical product 
 
 Built for a recruiter's first 30 seconds, following patterns shared by strong personal portfolios:
 
-- **Hero answers "who is this?" at a glance**: availability status, name, one-line pitch, two clear actions (view work, download resume), logistics (location, degree), and a photo card showing the most recent role.
+- **Hero answers "who is this?" at a glance**: name, one-line pitch, two clear actions (view work, download resume), location, degree, and a photo card showing the most recent role. The background ripples quietly under the cursor.
 - **Credibility strip** of recognizable employers, customers, and programs.
-- **Experience** as compact cards (summary plus key figures) that expand to the full bullets; the most recent role starts open.
+- **Experience** as compact cards (summary plus key figures) that lift on hover and expand to the full bullets.
 - **Projects** as image cards that open case studies in an accessible dialog: Problem, My role, What I did, Outcome.
 - **Palette**: charcoal with a gold accent. Dark is the default; the theme toggle switches to a light version.
 - **Type**: Fraunces (display serif) for the name and section titles, Geist for everything else.
@@ -17,27 +17,22 @@ Built for a recruiter's first 30 seconds, following patterns shared by strong pe
 
 ### Hands-on pieces
 
-Each interactive piece demonstrates something true from the resume, and the page reads complete without any of them.
-
 | Where | What it does | What it stands for |
 | --- | --- | --- |
-| Hero | A robot arm picks up the photo badge, which can be dragged and swings | Robotics engineering |
-| Weld cell | Type a name and a robot welds it, or draw on the plate | Robotic welding cells at Addictive Desert Designs |
 | NASA project | Drive Hermes and find four survey markers (`/#drive-the-rover`) | Independent wheel control, electrical subsystem |
 | PerkPulse project | Scripted walkthrough of the parser (`/#run-the-parser`) | Structured output, confidence, human review |
-| How I work | One part goes from sketch to drawing to stress test to finished component | The four-stage process |
-| Off the clock | A swim lane that ripples under the cursor | National junior swimming titles |
+| How I work | One part goes from sketch to drawing to stress test to finished component. Hover a card, press a dot, or drag the part | The four-stage process |
 
 The two demo links open their demo directly, so they can be sent to someone as is. The rover and parser are labelled as simplified versions on the page.
 
-3D uses three.js, loaded only after the page has settled (hero), when a section is near (weld cell), or when a dialog opens (rover). Scenes pause off screen, drop resolution on slow devices, and fall back to static content without WebGL.
+three.js loads only when the rover opens, and the hero ripples load on the first cursor movement and render only while something moves. Both fall back to static content without WebGL.
 
 ## Tech Stack
 
 - **Framework**: Next.js 16 with App Router
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS v4 plus design tokens and component classes in `app/globals.css`
-- **3D**: three.js for the arm, weld cell, and rover; plain WebGL for the pool
+- **3D**: three.js for the rover; plain WebGL for the hero ripples
 - **Fonts**: Fraunces and Geist via `next/font/google`
 
 ## Project Structure
@@ -53,8 +48,7 @@ portfolio/
 ├── components/
 │   ├── Navigation.tsx      # Fixed nav with scroll spy and mobile menu
 │   ├── Hero.tsx            # Hero, credibility strip
-│   ├── HeroBadge.tsx       # Photo badge held by the robot arm
-│   ├── WeldCell.tsx        # "Your turn at the controls"
+│   ├── RippleSurface.tsx   # Hero background that follows the cursor
 │   ├── Section.tsx         # Shared section frame
 │   ├── Experience.tsx      # Expandable experience cards
 │   ├── Projects.tsx        # Project cards, case-study and demo dialogs
@@ -63,8 +57,7 @@ portfolio/
 │   ├── ParserDemo.tsx      # PerkPulse parser walkthrough
 │   ├── ProductPhilosophy.tsx  # "How I work"
 │   ├── ProcessLine.tsx     # The part that travels through the four stages
-│   ├── About.tsx           # About, what I'm looking for
-│   ├── Pool.tsx            # Swim lane
+│   ├── About.tsx           # About
 │   ├── SkillsAndEducation.tsx # Education cards and skill groups
 │   ├── Contact.tsx         # Contact card with copy button
 │   ├── Footer.tsx          # Footer
@@ -75,10 +68,9 @@ portfolio/
 │   └── RichText.tsx        # **bold** markup for key figures in data strings
 ├── data/                   # All content: config, experience, projects, skills, education
 ├── lib/
-│   ├── three/              # Stage, robot arm, tools, hero arm, weld cell, rover
-│   ├── pool.ts             # Swim lane shader and swimmer
-│   ├── part.ts             # Geometry for the "How I work" part
-│   └── strokeFont.ts       # Single-stroke letters the robot can weld
+│   ├── three/              # Stage setup and the rover scene
+│   ├── ripples.ts          # Hero ripple shader
+│   └── part.ts             # Geometry for the "How I work" part
 ├── types/
 │   └── index.ts            # TypeScript types
 └── public/

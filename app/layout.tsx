@@ -46,7 +46,7 @@ const personJsonLd = {
   jobTitle: "Technical Product Manager",
   description: siteConfig.description,
   url: siteUrl,
-  image: `${siteUrl}/me-photo.jpg`,
+  image: `${siteUrl}/ivan-makarenko.jpg`,
   email: `mailto:${siteConfig.email}`,
   telephone: siteConfig.phone,
   address: {

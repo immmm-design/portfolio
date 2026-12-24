@@ -1,4 +1,3 @@
-import Pool from './Pool';
 import Section from './Section';
 
 export default function About() {
@@ -19,30 +18,23 @@ export default function About() {
           </p>
         </div>
 
-        <div className="card self-start p-6" style={{ borderColor: 'color-mix(in srgb, var(--accent) 45%, var(--border))' }}>
-          <p className="eyebrow accent-text">What I&apos;m looking for</p>
-          <p className="mt-2 text-[1.05rem] font-medium">
-            Product roles in robotics, hardware, manufacturing, and AI, with technical product
-            management as my main focus.
-          </p>
-          <p className="muted mt-2 text-[0.95rem]">
-            Also open to program management and other roles where engineering depth and customer
-            focus both matter. Starting January 2027 after my M.S. at Columbia. Based in New York
-            and open to relocation.
-          </p>
+        <div className="space-y-4">
+          <div className="card p-6">
+            <p className="eyebrow accent-text">What I focus on</p>
+            <p className="mt-2 text-[1.05rem] font-medium">
+              Product work in robotics, hardware, manufacturing, and AI, where engineering depth and
+              customer focus both matter.
+            </p>
+          </div>
+          <div className="card p-6">
+            <p className="eyebrow">Off the clock</p>
+            <p className="muted mt-2 text-[0.95rem]">
+              Ukrainian, three-time national junior swimming champion and former swim captain at Lake
+              Forest Academy. Educated and employed across three countries, fluent in English, Russian,
+              and Ukrainian.
+            </p>
+          </div>
         </div>
-      </div>
-
-      <div className="card mt-8 grid overflow-hidden lg:mt-12 lg:grid-cols-[1fr_1.75fr]">
-        <div className="p-6 lg:py-8 lg:pr-8">
-          <p className="eyebrow">Off the clock</p>
-          <p className="mt-2 text-[1.05rem] font-medium">Three-time national junior swimming champion.</p>
-          <p className="muted mt-2 text-[0.95rem]">
-            Ukrainian, and former swim captain at Lake Forest Academy. Educated and employed across
-            three countries, fluent in English, Russian, and Ukrainian.
-          </p>
-        </div>
-        <Pool className="order-first h-40 sm:h-44 lg:order-none lg:h-auto" />
       </div>
     </Section>
   );
