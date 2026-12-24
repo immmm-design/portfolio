@@ -1,6 +1,7 @@
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
 import Experience from '@/components/Experience';
+import WeldCell from '@/components/WeldCell';
 import Projects from '@/components/Projects';
 import ProductPhilosophy from '@/components/ProductPhilosophy';
 import About from '@/components/About';
@@ -15,6 +16,7 @@ export default function Home() {
       <main>
         <Hero />
         <Experience />
+        <WeldCell />
         <Projects />
         <ProductPhilosophy />
         <About />

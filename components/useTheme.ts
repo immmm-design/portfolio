@@ -32,6 +32,24 @@ export function useTheme(): Theme {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
+/** Switch themes with the new one opening out from the control that was pressed. */
+export function revealTheme(theme: Theme, from: Element): void {
+  const root = document.documentElement;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || !('startViewTransition' in document)) {
+    setTheme(theme);
+    return;
+  }
+  const box = from.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  root.style.setProperty('--reveal', `${Math.ceil(radius)}px`);
+  root.style.setProperty('--reveal-at', `${x}px ${y}px`);
+  root.classList.add('theme-reveal');
+  document.startViewTransition(() => setTheme(theme)).finished.finally(() => root.classList.remove('theme-reveal'));
+}
+
 export function setTheme(theme: Theme): void {
   document.documentElement.classList.toggle('dark', theme === 'dark');
   try {

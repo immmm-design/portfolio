@@ -13,13 +13,31 @@ Built for a recruiter's first 30 seconds, following patterns shared by strong pe
 - **Palette**: charcoal with a gold accent. Dark is the default; the theme toggle switches to a light version.
 - **Type**: Fraunces (display serif) for the name and section titles, Geist for everything else.
 - **Brand**: the "IM" monogram on a gold tile, used in the nav, footer, favicon, and link-preview card.
-- **Motion**: a single entrance on the hero; reduced-motion preferences are respected.
+- **Motion**: a single entrance on the hero, then motion only where it explains something. UI transitions stay under about 300ms and reduced-motion preferences are respected.
+
+### Hands-on pieces
+
+Each interactive piece demonstrates something true from the resume, and the page reads complete without any of them.
+
+| Where | What it does | What it stands for |
+| --- | --- | --- |
+| Hero | A robot arm picks up the photo badge, which can be dragged and swings | Robotics engineering |
+| Weld cell | Type a name and a robot welds it, or draw on the plate | Robotic welding cells at Addictive Desert Designs |
+| NASA project | Drive Hermes and find four survey markers (`/#drive-the-rover`) | Independent wheel control, electrical subsystem |
+| PerkPulse project | Scripted walkthrough of the parser (`/#run-the-parser`) | Structured output, confidence, human review |
+| How I work | One part goes from sketch to drawing to stress test to finished component | The four-stage process |
+| Off the clock | A swim lane that ripples under the cursor | National junior swimming titles |
+
+The two demo links open their demo directly, so they can be sent to someone as is. The rover and parser are labelled as simplified versions on the page.
+
+3D uses three.js, loaded only after the page has settled (hero), when a section is near (weld cell), or when a dialog opens (rover). Scenes pause off screen, drop resolution on slow devices, and fall back to static content without WebGL.
 
 ## Tech Stack
 
 - **Framework**: Next.js 16 with App Router
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS v4 plus design tokens and component classes in `app/globals.css`
+- **3D**: three.js for the arm, weld cell, and rover; plain WebGL for the pool
 - **Fonts**: Fraunces and Geist via `next/font/google`
 
 ## Project Structure
@@ -34,12 +52,19 @@ portfolio/
 │   └── globals.css         # Tokens and shared component styles
 ├── components/
 │   ├── Navigation.tsx      # Fixed nav with scroll spy and mobile menu
-│   ├── Hero.tsx            # Hero, photo card, credibility strip
+│   ├── Hero.tsx            # Hero, credibility strip
+│   ├── HeroBadge.tsx       # Photo badge held by the robot arm
+│   ├── WeldCell.tsx        # "Your turn at the controls"
 │   ├── Section.tsx         # Shared section frame
 │   ├── Experience.tsx      # Expandable experience cards
-│   ├── Projects.tsx        # Project cards and case-study dialogs
+│   ├── Projects.tsx        # Project cards, case-study and demo dialogs
+│   ├── DemoDialog.tsx      # Shared shell for the project demos
+│   ├── RoverDrive.tsx      # Rover demo: controls and readouts
+│   ├── ParserDemo.tsx      # PerkPulse parser walkthrough
 │   ├── ProductPhilosophy.tsx  # "How I work"
+│   ├── ProcessLine.tsx     # The part that travels through the four stages
 │   ├── About.tsx           # About, what I'm looking for
+│   ├── Pool.tsx            # Swim lane
 │   ├── SkillsAndEducation.tsx # Education cards and skill groups
 │   ├── Contact.tsx         # Contact card with copy button
 │   ├── Footer.tsx          # Footer
@@ -49,6 +74,11 @@ portfolio/
 │   ├── useTheme.ts         # Shared theme subscription
 │   └── RichText.tsx        # **bold** markup for key figures in data strings
 ├── data/                   # All content: config, experience, projects, skills, education
+├── lib/
+│   ├── three/              # Stage, robot arm, tools, hero arm, weld cell, rover
+│   ├── pool.ts             # Swim lane shader and swimmer
+│   ├── part.ts             # Geometry for the "How I work" part
+│   └── strokeFont.ts       # Single-stroke letters the robot can weld
 ├── types/
 │   └── index.ts            # TypeScript types
 └── public/
@@ -60,7 +90,7 @@ portfolio/
 
 ### Prerequisites
 
-- Node.js 18+ and npm
+- Node.js 20.9+ and npm
 
 ### Installation
 
@@ -101,7 +131,8 @@ All content is stored in the `data/` folder as TypeScript files. To update:
 4. **Skills**: Modify skill groups in `data/skills.ts`
 5. **Education**: Update degrees in `data/education.ts`
 6. **Experience cards** show `summary` and `highlights`; the full `bullets` appear when expanded
-7. **Projects** each carry a `caseStudy` (problem, role, work, outcome) and an optional `image` in `public/projects/`
+7. **Projects** each carry a `caseStudy` (problem, role, work, outcome), an optional `image` in `public/projects/`, and an optional hands-on `demo`
+8. **Parser examples** live in `data/parserExamples.ts`
 
 Wrap a phrase in `**double asterisks**` inside an experience or project bullet to emphasize it. Use it sparingly, on the one figure per bullet a reader should catch while skimming.
 

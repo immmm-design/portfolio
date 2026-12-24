@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { siteConfig } from '@/data/config';
 import ThemeToggle from './ThemeToggle';
 import Logo from './Logo';
@@ -40,6 +40,23 @@ export default function Navigation() {
     return () => observer.disconnect();
   }, []);
 
+  // One pill slides between links instead of each link lighting up on its own.
+  const pillRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const pill = pillRef.current;
+    if (!pill) return;
+    const place = () => {
+      const link = pill.parentElement?.querySelector<HTMLElement>('[aria-current]');
+      pill.style.opacity = link ? '1' : '0';
+      if (!link) return;
+      pill.style.transform = `translateX(${link.offsetLeft}px)`;
+      pill.style.width = `${link.offsetWidth}px`;
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [activeSection]);
+
   const isActive = (href: string) => activeSection === href.slice(1);
 
   return (
@@ -58,17 +75,15 @@ export default function Navigation() {
             <span className="hidden sm:inline font-semibold tracking-tight">{siteConfig.name}</span>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Sections">
+          <nav className="muted relative hidden lg:flex items-center gap-1" aria-label="Sections">
+            <span ref={pillRef} className="nav-pill" aria-hidden />
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 aria-current={isActive(link.href) ? 'true' : undefined}
-                className="rounded-lg px-3 py-2 text-[0.92rem] font-medium transition-colors"
-                style={{
-                  color: isActive(link.href) ? 'var(--text)' : 'var(--muted)',
-                  background: isActive(link.href) ? 'var(--surface-2)' : 'transparent',
-                }}
+                className="relative rounded-lg px-3 py-2 text-[0.92rem] font-medium transition-colors hover:text-[var(--text)]"
+                style={{ color: isActive(link.href) ? 'var(--text)' : undefined }}
               >
                 {link.name}
               </a>
@@ -86,7 +101,8 @@ export default function Navigation() {
               Resume
             </a>
             <button
-              className="lg:hidden rounded-lg p-2"
+              type="button"
+              className="icon-btn lg:hidden"
               style={{ color: 'var(--text)' }}
               onClick={() => setIsMenuOpen((o) => !o)}
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}

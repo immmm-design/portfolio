@@ -1,18 +1,23 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { projects, additionalProjects } from '@/data/projects';
 import type { Project } from '@/types';
+import DemoDialog, { type DemoHandle } from './DemoDialog';
 import RichText from './RichText';
 import Section from './Section';
-import { ArrowRightIcon, ArrowUpRightIcon, CloseIcon } from './icons';
+import { ArrowRightIcon, ArrowUpRightIcon, CloseIcon, PlayIcon } from './icons';
+
+const RoverDrive = dynamic(() => import('./RoverDrive'), { ssr: false });
+const ParserDemo = dynamic(() => import('./ParserDemo'), { ssr: false });
 
 /** FoldRide's visuals are withheld while the patent is pending, so it gets a typographic cover. */
 function PatentCover() {
   return (
     <div
-      className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center"
+      className="flex h-full w-full flex-col items-center justify-center gap-3 px-6 pb-4 pt-12 text-center"
       style={{
         background:
           'radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), var(--surface-2)',
@@ -45,7 +50,7 @@ function CaseStudyDialog({ project, dialogRef }: { project: Project; dialogRef: 
           type="button"
           onClick={close}
           aria-label="Close case study"
-          className="rounded-full p-2 transition-colors hover:bg-[var(--surface-2)]"
+          className="icon-btn -mr-2"
         >
           <CloseIcon />
         </button>
@@ -120,10 +125,62 @@ function CaseStudyDialog({ project, dialogRef }: { project: Project; dialogRef: 
 
 function ProjectCard({ project }: { project: Project }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const demoRef = useRef<DemoHandle>(null);
+  const coverRef = useRef<HTMLDivElement>(null);
+  const { demo } = project;
+
+  // Demos have their own links, so one can be sent straight to someone.
+  const hash = demo && `#${demo.hash}`;
+  useEffect(() => {
+    if (!hash) return;
+    const openFromLink = () => {
+      if (window.location.hash === hash) demoRef.current?.open();
+    };
+    openFromLink();
+    window.addEventListener('hashchange', openFromLink);
+    return () => window.removeEventListener('hashchange', openFromLink);
+  }, [hash]);
+
+  const clearHash = () => {
+    if (window.location.hash === hash) window.history.replaceState(null, '', window.location.pathname);
+  };
+
+  /** Open the case study, with the card's picture growing into the dialog's. */
+  const openCaseStudy = () => {
+    const dialog = dialogRef.current;
+    const cover = coverRef.current?.querySelector('img');
+    const picture = dialog?.querySelector('img');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!dialog) return;
+    if (!cover || !picture?.complete || !picture.naturalWidth || calm || !('startViewTransition' in document)) {
+      dialog.showModal();
+      return;
+    }
+    cover.style.viewTransitionName = 'project-cover';
+    document
+      .startViewTransition(() => {
+        cover.style.viewTransitionName = '';
+        dialog.showModal();
+        picture.style.viewTransitionName = 'project-cover';
+      })
+      .finished.finally(() => {
+        picture.style.viewTransitionName = '';
+      });
+  };
+
+  /** Fetch the large picture on intent, ready for the transition above. */
+  const warmCaseStudy = () => {
+    const image = dialogRef.current?.querySelector('img');
+    if (image) image.loading = 'eager';
+  };
 
   return (
-    <article className="card flex flex-col overflow-hidden transition-colors hover:border-[var(--subtle)]">
-      <div className="relative aspect-[16/10]" style={{ borderBottom: '1px solid var(--border)' }}>
+    <article
+      id={demo?.hash}
+      className="card flex scroll-mt-24 flex-col overflow-hidden transition-colors hover:border-[var(--subtle)]"
+      onPointerEnter={warmCaseStudy}
+    >
+      <div ref={coverRef} className="relative aspect-[16/10] overflow-hidden" style={{ borderBottom: '1px solid var(--border)' }}>
         {project.image ? (
           <Image
             src={project.image.src}
@@ -138,6 +195,12 @@ function ProjectCard({ project }: { project: Project }) {
         <span className="chip absolute left-3 top-3" style={{ background: 'var(--surface)' }}>
           {project.category}
         </span>
+        {/* The patent cover already states its own status. */}
+        {project.image && (
+          <span className="chip absolute right-3 top-3" style={{ background: 'var(--surface)' }}>
+            {project.status}
+          </span>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
@@ -151,20 +214,40 @@ function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
 
-        <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+        <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-6">
+          {demo && (
+            <button type="button" onClick={() => demoRef.current?.open()} className="btn btn-primary min-h-10 px-4 text-sm">
+              <PlayIcon width={14} height={14} />
+              {demo.action}
+            </button>
+          )}
           <button
             type="button"
-            onClick={() => dialogRef.current?.showModal()}
-            className="btn btn-secondary min-h-10 text-sm"
+            onClick={openCaseStudy}
+            aria-label={`${demo ? 'Case study' : 'Read case study'}: ${project.title}`}
+            className="btn btn-secondary min-h-10 px-4 text-sm"
           >
-            Read case study
-            <ArrowRightIcon width={16} height={16} />
+            {demo ? 'Case study' : 'Read case study'}
+            {!demo && <ArrowRightIcon width={16} height={16} />}
           </button>
-          <span className="subtle text-xs">{project.status}</span>
         </div>
       </div>
 
       <CaseStudyDialog project={project} dialogRef={dialogRef} />
+      {demo && (
+        <DemoDialog ref={demoRef} title={demo.title} description={demo.description} onClose={clearHash}>
+          {demo.kind === 'rover' ? (
+            <RoverDrive
+              onCaseStudy={() => {
+                demoRef.current?.close();
+                dialogRef.current?.showModal();
+              }}
+            />
+          ) : (
+            <ParserDemo liveUrl={project.link!} />
+          )}
+        </DemoDialog>
+      )}
     </article>
   );
 }

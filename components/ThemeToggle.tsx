@@ -1,6 +1,6 @@
 'use client';
 
-import { useTheme, setTheme } from './useTheme';
+import { revealTheme, useTheme } from './useTheme';
 
 export default function ThemeToggle() {
   const theme = useTheme();
@@ -8,9 +8,9 @@ export default function ThemeToggle() {
 
   return (
     <button
-      onClick={() => setTheme(next)}
-      className="rounded-lg p-2 transition-colors hover:bg-[var(--surface-2)]"
-      style={{ color: 'var(--muted)' }}
+      type="button"
+      onClick={(event) => revealTheme(next, event.currentTarget)}
+      className="icon-btn"
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
     >

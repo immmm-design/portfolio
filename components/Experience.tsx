@@ -76,7 +76,7 @@ export default function Experience() {
                     onClick={() => setOpen((s) => ({ ...s, [exp.id]: !isOpen }))}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    className="accent-text mt-4 inline-flex items-center gap-1 text-sm font-semibold"
+                    className="accent-text mt-3 inline-flex min-h-9 items-center gap-1 text-sm font-semibold"
                   >
                     {isOpen ? 'Hide details' : 'Show details'}
                     <ChevronDownIcon
@@ -87,13 +87,17 @@ export default function Experience() {
                     />
                   </button>
 
-                  <ul id={panelId} hidden={!isOpen} className="bullets muted mt-4 max-w-[70ch] space-y-2.5">
-                    {exp.bullets.map((b, i) => (
-                      <li key={i}>
-                        <RichText text={b} />
-                      </li>
-                    ))}
-                  </ul>
+                  <div id={panelId} className="reveal-panel" data-open={isOpen || undefined}>
+                    <div>
+                      <ul className="bullets muted max-w-[70ch] space-y-2.5 pt-3">
+                        {exp.bullets.map((b, i) => (
+                          <li key={i}>
+                            <RichText text={b} />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
                 </div>
               </div>
             </li>

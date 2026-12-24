@@ -1,3 +1,7 @@
+'use client';
+
+import { useState } from 'react';
+import ProcessLine, { Part } from './ProcessLine';
 import Section from './Section';
 
 // A real sequence, so the stages are numbered.
@@ -24,13 +28,34 @@ const steps = [
   },
 ];
 
+const stages = steps.map((step) => step.title);
+
 export default function ProductPhilosophy() {
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [active, setActive] = useState(0);
+
   return (
-    <Section id="approach" title="How I work" description="Four stages, each grounded in a real project.">
+    <Section
+      id="approach"
+      title="How I work"
+      description="Four stages, each grounded in a real project. Follow one part from first sketch to finished component."
+    >
+      <div className="-mt-6 hidden lg:block">
+        <ProcessLine stages={stages} requested={hovered} onStage={setActive} />
+      </div>
       <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, i) => (
-          <li key={step.title} className="card p-6">
-            <span className="display accent-text text-[1.75rem] leading-none">{String(i + 1).padStart(2, '0')}</span>
+          <li
+            key={step.title}
+            className="card process-card p-6"
+            data-active={i === active || undefined}
+            onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(i)}
+            onPointerLeave={() => setHovered(null)}
+          >
+            <div className="flex items-start justify-between">
+              <span className="process-number display text-[1.75rem] leading-none">{String(i + 1).padStart(2, '0')}</span>
+              <Part t={i} className="-mr-2 -mt-2 h-24 w-[7.4rem] lg:hidden" />
+            </div>
             <h3 className="mt-4 text-[1.1rem] font-semibold">{step.title}</h3>
             <p className="muted mt-2 text-[0.95rem]">{step.description}</p>
           </li>

@@ -14,7 +14,7 @@ export default function Section({ id, title, description, children }: SectionPro
       <div className="container-page">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between lg:mb-12">
           <h2 className="display text-[clamp(2.25rem,4.5vw,3.25rem)]">{title}</h2>
-          {description && <p className="muted max-w-md sm:pb-1.5 sm:text-right">{description}</p>}
+          {description && <p className="muted text-pretty max-w-md sm:pb-1.5 sm:text-right">{description}</p>}
         </div>
         {children}
       </div>

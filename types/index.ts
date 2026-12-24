@@ -34,6 +34,8 @@ export interface Project {
   tags: string[];
   image?: { src: string; alt: string; credit?: string };
   caseStudy: CaseStudy;
+  /** Hands-on demo offered on the card. */
+  demo?: { kind: 'rover' | 'parser'; /** Opens the demo when it is the URL hash. */ hash: string; action: string; title: string; description: string };
   link?: string;
   linkText?: string;
 }

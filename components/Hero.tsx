@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import { siteConfig } from '@/data/config';
+import HeroBadge from './HeroBadge';
 import { ArrowRightIcon, DownloadIcon, LinkedInIcon, PinIcon } from './icons';
 
 // Names a recruiter recognizes: employers, customers supported, programs.
@@ -12,13 +12,19 @@ const workedWith = [
   'Columbia University',
 ];
 
+const handsOn = [
+  { label: 'Weld your name', href: '#weld-cell' },
+  { label: 'Drive the rover', href: '#drive-the-rover' },
+  { label: 'Run the parser', href: '#run-the-parser' },
+];
+
 const delay = (d: number) => ({ '--d': d }) as React.CSSProperties;
 
 export default function Hero() {
   return (
-    <section id="top" className="pb-14 pt-28 lg:pb-20 lg:pt-36">
+    <section id="top" className="overflow-x-clip pb-14 pt-28 lg:pb-20 lg:pt-28">
       <div className="container-page">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
           <div>
             <p
               className="rise inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 text-sm font-medium"
@@ -51,7 +57,16 @@ export default function Hero() {
               </a>
             </div>
 
-            <ul className="subtle rise mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm" style={delay(4)}>
+            <p className="rise mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.95rem]" style={delay(4)}>
+              <span className="muted">Or try the work yourself:</span>
+              {handsOn.map(({ label, href }) => (
+                <a key={href} href={href} className="link font-medium">
+                  {label}
+                </a>
+              ))}
+            </p>
+
+            <ul className="subtle rise mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm" style={delay(5)}>
               <li className="inline-flex items-center gap-1.5">
                 <PinIcon width={16} height={16} />
                 New York, NY. Open to relocation
@@ -71,26 +86,7 @@ export default function Hero() {
             </ul>
           </div>
 
-          <figure
-            className="card rise mx-auto w-full max-w-[420px] overflow-hidden"
-            style={{ ...delay(2), boxShadow: 'var(--shadow)' }}
-          >
-            <div className="relative aspect-[1/1.02]">
-              <Image
-                src="/me-photo.jpg"
-                alt="Ivan Makarenko"
-                fill
-                priority
-                sizes="(min-width: 1024px) 420px, 90vw"
-                className="object-cover object-[50%_30%]"
-              />
-            </div>
-            <figcaption className="px-5 py-4">
-              <div className="eyebrow">Most recently</div>
-              <div className="mt-1 text-[1.05rem] font-semibold">Product Manager, SourceOne Ltd</div>
-              <div className="muted text-sm">Hong Kong, evaluating factories across China</div>
-            </figcaption>
-          </figure>
+          <HeroBadge />
         </div>
 
         <div className="mt-16 pt-8 lg:mt-20" style={{ borderTop: '1px solid var(--border)' }}>
