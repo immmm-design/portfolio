@@ -46,8 +46,7 @@ export default function RoverDrive({ onCaseStudy }: { onCaseStudy: () => void })
   const sceneRef = useRef<RoverScene | null>(null);
   const held = useRef(new Set<string>());
   const compassRef = useRef<HTMLDivElement>(null);
-  const leftRef = useRef<SVGGElement>(null);
-  const rightRef = useRef<SVGGElement>(null);
+  const wheelsRef = useRef<SVGSVGElement>(null);
   const [state, setState] = useState<'loading' | 'on' | 'off'>('loading');
   const [found, setFound] = useState<number[]>([]);
   const [moved, setMoved] = useState(false);
@@ -91,8 +90,8 @@ export default function RoverDrive({ onCaseStudy }: { onCaseStudy: () => void })
           onMarker: (index) => setFound((current) => (current.includes(index) ? current : [...current, index])),
           // Written straight to the DOM: this runs every frame.
           onTelemetry: ({ left, right, bearing }) => {
-            leftRef.current?.style.setProperty('--v', left.toFixed(3));
-            rightRef.current?.style.setProperty('--v', right.toFixed(3));
+            wheelsRef.current?.style.setProperty('--left', left.toFixed(3));
+            wheelsRef.current?.style.setProperty('--right', right.toFixed(3));
             const compass = compassRef.current;
             if (!compass) return;
             compass.style.opacity = bearing === null ? '0' : '1';
@@ -184,10 +183,10 @@ export default function RoverDrive({ onCaseStudy }: { onCaseStudy: () => void })
           </div>
 
           <div className="hud wheels" aria-hidden>
-            <svg viewBox="0 0 64 74" width="64" height="74">
+            <svg ref={wheelsRef} viewBox="0 0 64 74" width="64" height="74">
               <rect x="20" y="14" width="24" height="46" rx="5" fill="none" stroke="#5b6573" strokeWidth="1.5" />
-              {[leftRef, rightRef].map((ref, side) => (
-                <g key={side} ref={ref} className="wheel-side">
+              {['--left', '--right'].map((speed, side) => (
+                <g key={speed} style={{ '--v': `var(${speed}, 0)` } as React.CSSProperties}>
                   {[9, 45].map((y) => (
                     <g key={y}>
                       <rect x={side ? 49 : 5} y={y} width="10" height="20" rx="3" fill="#2b313a" />

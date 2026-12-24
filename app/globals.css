@@ -434,8 +434,6 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 .marker-dot[data-found] { background: #4ade80; border-color: #4ade80; }
 
-.wheel-side { --v: 0; }
-
 .wheel-speed {
   fill: #f2b544;
   transform-box: fill-box;
