@@ -213,18 +213,6 @@
   }
 }
 
-/* ---------- Hero ---------- */
-
-.ripple-surface {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  mask-image: linear-gradient(to bottom, #000 72%, transparent);
-}
-
-.ripple-surface canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-
 /* One entrance for the hero; everything else stays put. */
 @keyframes rise {
   from { opacity: 0; transform: translateY(10px); }

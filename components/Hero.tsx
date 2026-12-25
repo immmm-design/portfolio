@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import { siteConfig } from '@/data/config';
-import RippleSurface from './RippleSurface';
 import { ArrowRightIcon, DownloadIcon, LinkedInIcon, PinIcon } from './icons';
 
 // Names a recruiter recognizes: employers, customers supported, programs.
@@ -17,9 +16,8 @@ const delay = (d: number) => ({ '--d': d }) as React.CSSProperties;
 
 export default function Hero() {
   return (
-    <section id="top" className="relative pb-14 pt-28 lg:pb-20 lg:pt-36">
-      <RippleSurface />
-      <div className="container-page relative">
+    <section id="top" className="pb-14 pt-28 lg:pb-20 lg:pt-36">
+      <div className="container-page">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-20">
           <div>
             <h1 className="display rise text-[clamp(3rem,7.2vw,5.5rem)]" style={delay(0)}>

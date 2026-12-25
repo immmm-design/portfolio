@@ -6,7 +6,7 @@ Portfolio site for Ivan Makarenko, a robotics engineer turned technical product 
 
 Built for a recruiter's first 30 seconds, following patterns shared by strong personal portfolios:
 
-- **Hero answers "who is this?" at a glance**: name, one-line pitch, two clear actions (view work, download resume), location, degree, and a photo card showing the most recent role. The background ripples quietly under the cursor.
+- **Hero answers "who is this?" at a glance**: name, one-line pitch, two clear actions (view work, download resume), location, degree, and a photo card showing the most recent role.
 - **Credibility strip** of recognizable employers, customers, and programs.
 - **Experience** as compact cards (summary plus key figures) that lift on hover and expand to the full bullets when pressed anywhere.
 - **Projects** as image cards with direct links; pressing anywhere else on a card opens the details in an accessible dialog: Problem, My role, What I did, Outcome.
@@ -24,14 +24,14 @@ Built for a recruiter's first 30 seconds, following patterns shared by strong pe
 
 The rover link opens the demo directly, so it can be sent to someone as is. It is labelled as a simplified simulation on the page.
 
-three.js loads only when the rover opens, and the hero ripples load on the first cursor movement and render only while something moves. Both fall back to static content without WebGL.
+three.js loads only when the rover opens, and falls back to a short message without WebGL.
 
 ## Tech Stack
 
 - **Framework**: Next.js 16 with App Router
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS v4 plus design tokens and component classes in `app/globals.css`
-- **3D**: three.js for the rover; plain WebGL for the hero ripples
+- **3D**: three.js for the rover
 - **Fonts**: Fraunces and Geist via `next/font/google`
 
 ## Project Structure
@@ -47,7 +47,6 @@ portfolio/
 ├── components/
 │   ├── Navigation.tsx      # Fixed nav with scroll spy and mobile menu
 │   ├── Hero.tsx            # Hero, credibility strip
-│   ├── RippleSurface.tsx   # Hero background that follows the cursor
 │   ├── Section.tsx         # Shared section frame
 │   ├── Experience.tsx      # Expandable experience cards
 │   ├── Projects.tsx        # Project cards, case-study and demo dialogs
@@ -67,7 +66,6 @@ portfolio/
 ├── data/                   # All content: config, experience, projects, skills, education
 ├── lib/
 │   ├── three/              # Stage setup and the rover scene
-│   ├── ripples.ts          # Hero ripple shader
 │   └── part.ts             # Geometry for the "How I work" part
 ├── types/
 │   └── index.ts            # TypeScript types
