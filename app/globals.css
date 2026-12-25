@@ -6,9 +6,9 @@
 }
 
 /*
- * Charcoal and gold. Dark is the default look; light keeps the same
- * structure on a cool off-white. Gold buttons use the same fill in both
- * themes, while gold text darkens in light mode to keep its contrast.
+ * Charcoal and light blue. Dark is the default look; light keeps the same
+ * structure on a cool off-white and deepens the blue, since a pale one
+ * would wash out against white.
  */
 :root {
   --bg: #f6f7f9;
@@ -18,9 +18,10 @@
   --text: #111318;
   --muted: #545b66;
   --subtle: #656c78;
-  --accent: #f2b544;
-  --accent-ink: #1a1206;
-  --accent-text: #9a6200;
+  --accent: #1b66b8;
+  --accent-hover: #15549a;
+  --accent-ink: #ffffff;
+  --accent-text: #1b66b8;
   --shadow: 0 1px 2px rgb(17 19 24 / 0.05), 0 8px 24px rgb(17 19 24 / 0.06);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -35,9 +36,10 @@
   --text: #eceef1;
   --muted: #9ba3af;
   --subtle: #848d9a;
-  --accent: #f2b544;
-  --accent-ink: #1a1206;
-  --accent-text: #f2b544;
+  --accent: #8cc8ff;
+  --accent-hover: #acd7ff;
+  --accent-ink: #08203a;
+  --accent-text: #8cc8ff;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.25);
   color-scheme: dark;
 }
@@ -133,7 +135,7 @@
     color: var(--accent-ink);
   }
 
-  .btn-primary:hover { background: #f6c566; }
+  .btn-primary:hover { background: var(--accent-hover); }
 
   .btn-secondary {
     background: transparent;
@@ -165,6 +167,10 @@
     border: 1px solid var(--border);
     white-space: nowrap;
   }
+
+  /* Keeps a project's key figures on one line, easing the type down if the card is tight. */
+  .chip-line { container-type: inline-size; display: flex; gap: 0.35rem; }
+  .chip-line .chip { padding: 0.15rem 0.5rem; font-size: clamp(0.64rem, 3.95cqw, 0.75rem); }
 
   .chip-accent {
     background: color-mix(in srgb, var(--accent) 14%, transparent);
@@ -312,14 +318,14 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   width: 9px;
   height: 9px;
   border-radius: 999px;
-  border: 1.5px solid #f2b544;
+  border: 1.5px solid #8cc8ff;
   transition: background-color 250ms ease, border-color 250ms ease;
 }
 
 .marker-dot[data-found] { background: #4ade80; border-color: #4ade80; }
 
 .wheel-speed {
-  fill: #f2b544;
+  fill: #8cc8ff;
   transform-box: fill-box;
   /* Grows toward the front when driving forward, toward the back in reverse. */
   transform-origin: 50% 50%;
@@ -337,7 +343,7 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   margin-left: -1.45rem;
   border-radius: 999px;
   background: rgb(13 16 20 / 0.72);
-  color: #f2b544;
+  color: #8cc8ff;
   pointer-events: none;
   transition: opacity 300ms ease;
 }
@@ -411,7 +417,7 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   transition: background-color 120ms ease, transform 120ms var(--ease-out);
 }
 
-.drive-pad button:active { background: #f2b544; color: #1a1206; transform: scale(0.95); }
+.drive-pad button:active { background: #8cc8ff; color: #08203a; transform: scale(0.95); }
 
 /* On touch the pad owns the lower half, so findings use the empty sky. */
 @media (hover: none), (pointer: coarse) {
@@ -419,130 +425,6 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .compass { left: auto; right: 0.9rem; margin: 0; }
   .mouse-only { display: none; }
 }
-
-/* PerkPulse walkthrough */
-.parser {
-  position: relative;
-  display: grid;
-  overflow-y: auto;
-}
-
-@media (min-width: 820px) {
-  .parser { grid-template-columns: 1.05fr 1fr; grid-template-rows: 1fr auto; min-height: 520px; }
-}
-
-.parser-output {
-  display: flex;
-  flex-direction: column;
-  background: var(--bg);
-  border-top: 1px solid var(--border);
-}
-
-@media (min-width: 820px) {
-  .parser-output { grid-column: 2; grid-row: 1 / 3; border-top: 0; border-left: 1px solid var(--border); }
-  .parser .parser-text { font-size: 1.45rem; line-height: 1.8; }
-}
-
-.chip-btn { cursor: pointer; transition: border-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out); }
-.chip-btn:active { transform: scale(0.97); }
-.chip-btn[aria-pressed='true'] { border-color: var(--accent); color: var(--accent-text); }
-
-.parser-text { font-size: 1.1rem; line-height: 1.8; text-wrap: pretty; }
-
-.parser-text mark {
-  padding: 0.08em 0.12em;
-  margin-inline: -0.12em;
-  border-radius: 5px;
-  background: transparent;
-  color: inherit;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  transition: background-color 260ms ease;
-}
-
-.parser[data-phase='parsing'] .parser-text mark { background: color-mix(in srgb, var(--accent) 12%, transparent); }
-.parser-text mark[data-used] { background: color-mix(in srgb, var(--accent) 30%, transparent); }
-
-.parser-flight {
-  position: absolute;
-  z-index: 5;
-  max-width: 18rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 0.15rem 0.55rem;
-  border-radius: 8px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 600;
-  pointer-events: none;
-}
-
-.parser-row {
-  display: flex;
-  align-items: baseline;
-  padding-block: 0.55rem;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 2.7rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.parser-row dd { font-weight: 600; text-align: right; }
-.parser-row dd[data-missing] { font-weight: 400; color: var(--subtle); }
-
-.parser-blank {
-  display: block;
-  width: 5.5rem;
-  height: 0.55rem;
-  border-radius: 999px;
-  background: var(--border);
-}
-
-.segmented {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: 10px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-}
-
-.segmented button {
-  padding: 0.25rem 0.75rem;
-  border-radius: 7px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--muted);
-  transition: background-color 160ms ease, color 160ms ease;
-}
-
-.segmented button[aria-pressed='true'] { background: var(--surface); color: var(--text); }
-
-.parser-json {
-  padding: 1rem;
-  overflow-x: auto;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.82rem;
-  line-height: 1.65;
-}
-
-.parser-verdict {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.6rem;
-  min-height: 5.6rem;
-  margin-top: auto;
-  padding-top: 1.1rem;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
-}
-
-.parser-verdict[data-show] { opacity: 1; transform: none; }
 
 /* ---------- How I work: the line ---------- */
 

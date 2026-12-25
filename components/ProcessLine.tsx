@@ -30,10 +30,10 @@ export function Part({ t, className }: { t: number; className?: string }) {
           <stop offset="0.62" stopColor="#a3e635" stopOpacity="0.8" />
           <stop offset="1" stopColor="#2dd4bf" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id={`${id}gold`} x1="-40" y1="-46" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#ffdf98" />
-          <stop offset="0.45" stopColor="#f2b544" />
-          <stop offset="1" stopColor="#d6932a" />
+        <linearGradient id={`${id}finish`} x1="-40" y1="-46" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#dcefff" />
+          <stop offset="0.45" stopColor="#8cc8ff" />
+          <stop offset="1" stopColor="#4a90cf" />
         </linearGradient>
       </defs>
 
@@ -45,11 +45,11 @@ export function Part({ t, className }: { t: number; className?: string }) {
               key={i}
               d={platePath}
               fillRule="evenodd"
-              fill={i ? '#a56c14' : '#83530c'}
+              fill={i ? '#2f6398' : '#1f4870'}
               transform={`translate(${(depth * (DEPTH - i)) / DEPTH / 1.6} ${(depth * (DEPTH - i)) / DEPTH})`}
             />
           ))}
-          <path d={platePath} fillRule="evenodd" fill={`url(#${id}gold)`} stroke="#ffe9b8" strokeWidth="0.9" />
+          <path d={platePath} fillRule="evenodd" fill={`url(#${id}finish)`} stroke="#eef7ff" strokeWidth="0.9" />
         </g>
       )}
 
@@ -91,7 +91,7 @@ export function Part({ t, className }: { t: number; className?: string }) {
         </g>
       )}
       {/* Keeps the silhouette crisp while the fill fades in over the sketch. */}
-      {finish > 0 && finish < 1 && <path d={outlinePath} fill="none" stroke="#f2b544" opacity={1 - finish} />}
+      {finish > 0 && finish < 1 && <path d={outlinePath} fill="none" stroke="#8cc8ff" opacity={1 - finish} />}
     </svg>
   );
 }

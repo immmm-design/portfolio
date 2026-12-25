@@ -159,7 +159,7 @@ export default function RoverDrive({ onCaseStudy }: { onCaseStudy: () => void })
 
       {state === 'off' && (
         <p className="absolute inset-0 grid place-items-center p-8 text-center text-[#b6bec9]">
-          This demo needs WebGL, which is unavailable in this browser. The case study covers the project.
+          This demo needs WebGL, which is unavailable in this browser. The project card has the full story.
         </p>
       )}
 
@@ -226,7 +226,7 @@ export default function RoverDrive({ onCaseStudy }: { onCaseStudy: () => void })
                 {complete && (
                   <div className="mt-3 flex gap-2">
                     <button type="button" className="btn btn-primary min-h-9 px-3.5 text-sm" onClick={onCaseStudy}>
-                      Read the case study
+                      Read more
                     </button>
                     <button type="button" className="hud-btn" onClick={() => setDismissed(true)}>
                       Keep driving

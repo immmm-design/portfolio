@@ -41,8 +41,8 @@ void main() {
 }`;
 
 const themes = {
-  dark: { glint: [1, 0.9, 0.72, 0.3], shade: [0, 0, 0, 0.55] },
-  light: { glint: [1, 1, 1, 0.95], shade: [0.2, 0.24, 0.32, 0.2] },
+  dark: { glint: [0.72, 0.87, 1, 0.28], shade: [0, 0, 0, 0.55] },
+  light: { glint: [1, 1, 1, 0.95], shade: [0.16, 0.28, 0.45, 0.2] },
 };
 
 /** Follows the pointer across `host`. Throws when WebGL is unavailable. */

@@ -10,7 +10,7 @@ const BG = '#0d0f12';
 const BORDER = '#252a33';
 const TEXT = '#eceef1';
 const MUTED = '#9ba3af';
-const GOLD = '#f2b544';
+const BLUE = '#8cc8ff';
 
 // Preview card for links pasted into LinkedIn, Slack, email or messages:
 // the same monogram, photo, and pitch as the site's hero.
@@ -27,8 +27,8 @@ export default async function OpengraphImage() {
               width: 64,
               height: 64,
               borderRadius: 16,
-              background: GOLD,
-              color: '#1a1206',
+              background: BLUE,
+              color: '#08203a',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',

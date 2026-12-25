@@ -130,7 +130,7 @@ function buildRover() {
   const black = new MeshStandardMaterial({ color: '#1c1f24', roughness: 0.55, metalness: 0.35 });
   const rubber = new MeshStandardMaterial({ color: '#25282d', roughness: 0.92 });
   const steel = new MeshStandardMaterial({ color: '#c6ccd4', roughness: 0.3, metalness: 0.9 });
-  const gold = new MeshStandardMaterial({ color: '#f0aa26', roughness: 0.4, metalness: 0.25 });
+  const paint = new MeshStandardMaterial({ color: '#5fb0f5', roughness: 0.4, metalness: 0.25 });
   const board = new MeshStandardMaterial({ color: '#2c8f55', roughness: 0.6 });
 
   // Open-topped chassis, laid out like the real electronics bay.
@@ -150,7 +150,7 @@ function buildRover() {
   });
   const battery = new Mesh(new RoundedBoxGeometry(0.42, 0.13, 0.28, 3, 0.02), rubber);
   battery.position.set(0, 0.05, -0.02);
-  const strap = new Mesh(new BoxGeometry(0.07, 0.14, 0.295), gold);
+  const strap = new Mesh(new BoxGeometry(0.07, 0.14, 0.295), paint);
   strap.position.set(-0.09, 0.052, -0.02);
   const controller = new Mesh(new BoxGeometry(0.2, 0.025, 0.17), board);
   controller.position.set(0.12, 0.03, 0.31);
@@ -199,7 +199,7 @@ function buildRover() {
     mount.position.set(x, 0, z);
     const wheel = new Group();
     const hub = new Mesh(new CylinderGeometry(0.15, 0.15, 0.27, 24).rotateZ(Math.PI / 2), steel);
-    const cap = new Mesh(new CylinderGeometry(0.06, 0.06, 0.29, 16).rotateZ(Math.PI / 2), gold);
+    const cap = new Mesh(new CylinderGeometry(0.06, 0.06, 0.29, 16).rotateZ(Math.PI / 2), paint);
     wheel.add(new Mesh(tyreGeometry, rubber), hub, cap);
     // Spokes, so rotation and direction are easy to read.
     for (let i = 0; i < 3; i++) {
@@ -212,7 +212,7 @@ function buildRover() {
     const side = Math.sign(x);
     const arm = new Mesh(new RoundedBoxGeometry(0.06, 0.075, 0.44, 2, 0.02), steel);
     arm.position.set(-side * 0.18, 0.02, -Math.sign(z) * 0.17);
-    const spring = new Mesh(new TubeGeometry(new Helix(5, 0.045, 0.2), 70, 0.011, 6), gold);
+    const spring = new Mesh(new TubeGeometry(new Helix(5, 0.045, 0.2), 70, 0.011, 6), paint);
     spring.position.set(-side * 0.18, 0.04, -Math.sign(z) * 0.16);
     mount.add(arm, spring);
     rover.add(mount);
@@ -341,7 +341,7 @@ export function mountRover({ canvas, markers, onReady, onMarker, onTelemetry }: 
     { heading: 2.5, arc: 1.5 },
     { heading: 1.25, arc: 1.75 },
   ];
-  const amber = new Color('#f2b544');
+  const blue = new Color('#8cc8ff');
   const green = new Color('#4ade80');
   const beamGeometry = lightShaft();
   const pins = layout.slice(0, markers).map(({ heading, arc }) => {
@@ -349,9 +349,9 @@ export function mountRover({ canvas, markers, onReady, onMarker, onTelemetry }: 
     const pin = new Group();
     pin.position.copy(d).multiplyScalar(RADIUS + terrain.heightAt(d) - 0.03);
     pin.quaternion.setFromUnitVectors(Y_AXIS, d);
-    const glow = new MeshBasicMaterial({ color: amber.clone(), transparent: true, opacity: 0.95 });
+    const glow = new MeshBasicMaterial({ color: blue.clone(), transparent: true, opacity: 0.95 });
     const beamMaterial = new MeshBasicMaterial({
-      color: amber.clone(),
+      color: blue.clone(),
       transparent: true,
       opacity: 0.1,
       vertexColors: true,
@@ -366,7 +366,7 @@ export function mountRover({ canvas, markers, onReady, onMarker, onTelemetry }: 
     head.position.y = 0.92;
     const beam = new Mesh(beamGeometry, beamMaterial);
     beam.position.y = 0.92;
-    const ringMaterial = new MeshBasicMaterial({ color: amber.clone(), transparent: true, opacity: 0.4, depthWrite: false, side: DoubleSide });
+    const ringMaterial = new MeshBasicMaterial({ color: blue.clone(), transparent: true, opacity: 0.4, depthWrite: false, side: DoubleSide });
     const ring = new Mesh(new RingGeometry(0.62, 0.68, 48).rotateX(-Math.PI / 2), ringMaterial);
     ring.position.y = 0.14;
     pin.add(post, head, beam, ring);

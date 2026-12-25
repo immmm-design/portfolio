@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import { siteConfig } from '@/data/config';
+import { projects } from '@/data/projects';
 import RippleSurface from './RippleSurface';
-import { ArrowRightIcon, DownloadIcon, LinkedInIcon, PinIcon } from './icons';
+import { ArrowRightIcon, ArrowUpRightIcon, DownloadIcon, LinkedInIcon, PinIcon } from './icons';
 
 // Names a recruiter recognizes: employers, customers supported, programs.
 const workedWith = [
@@ -13,6 +14,12 @@ const workedWith = [
   'Columbia University',
 ];
 
+// Straight to the work, for anyone who will not scroll that far.
+const featured = [
+  { id: 'perkpulse', note: 'Open the live app' },
+  { id: 'nasa-psyche', note: 'See the NASA page' },
+].map(({ id, note }) => ({ note, project: projects.find((p) => p.id === id)! }));
+
 const delay = (d: number) => ({ '--d': d }) as React.CSSProperties;
 
 export default function Hero() {
@@ -20,7 +27,7 @@ export default function Hero() {
     <section id="top" className="relative pb-14 pt-28 lg:pb-20 lg:pt-36">
       <RippleSurface />
       <div className="container-page relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-20">
           <div>
             <h1 className="display rise text-[clamp(3rem,7.2vw,5.5rem)]" style={delay(0)}>
               Ivan Makarenko
@@ -48,7 +55,28 @@ export default function Hero() {
               </a>
             </div>
 
-            <ul className="subtle rise mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm" style={delay(4)}>
+            <ul className="rise mt-8 grid max-w-[40rem] gap-3 sm:grid-cols-2" style={delay(4)}>
+              {featured.map(({ project, note }) => (
+                <li key={project.id}>
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="card card-lift flex items-center gap-3 p-2.5">
+                    <Image
+                      src={project.image!.src}
+                      alt=""
+                      width={154}
+                      height={96}
+                      className="h-12 w-[4.8rem] shrink-0 rounded-lg object-cover"
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[0.95rem] font-semibold leading-snug">{project.title}</span>
+                      <span className="muted block text-sm">{note}</span>
+                    </span>
+                    <ArrowUpRightIcon width={17} height={17} className="accent-text mr-1.5 shrink-0" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <ul className="subtle rise mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm" style={delay(5)}>
               <li className="inline-flex items-center gap-1.5">
                 <PinIcon width={16} height={16} />
                 New York, NY
@@ -68,21 +96,21 @@ export default function Hero() {
             </ul>
           </div>
 
-          <figure className="card rise mx-auto w-full max-w-[420px] overflow-hidden" style={{ ...delay(2), boxShadow: 'var(--shadow)' }}>
+          <figure className="card rise mx-auto w-full max-w-[250px] lg:max-w-[300px] overflow-hidden" style={{ ...delay(2), boxShadow: 'var(--shadow)' }}>
             <div className="relative aspect-[1/1.05]">
               <Image
                 src="/ivan-makarenko.jpg"
                 alt="Ivan Makarenko"
                 fill
                 priority
-                sizes="(min-width: 1024px) 420px, 90vw"
+                sizes="(min-width: 1024px) 300px, 250px"
                 className="object-cover object-[50%_30%]"
               />
             </div>
-            <figcaption className="px-5 py-4">
+            <figcaption className="px-4 py-3.5">
               <div className="eyebrow">Most recently</div>
-              <div className="mt-1 text-[1.05rem] font-semibold">Product Manager, SourceOne Ltd</div>
-              <div className="muted text-sm">Hong Kong, evaluating factories across China</div>
+              <div className="mt-1 font-semibold leading-snug">Product Manager, SourceOne Ltd</div>
+              <div className="muted mt-0.5 text-balance text-sm leading-snug">Hong Kong, evaluating factories across China</div>
             </figcaption>
           </figure>
         </div>

@@ -8,16 +8,15 @@ import type { Project } from '@/types';
 import DemoDialog, { type DemoHandle } from './DemoDialog';
 import RichText from './RichText';
 import Section from './Section';
-import { ArrowRightIcon, ArrowUpRightIcon, CloseIcon, PlayIcon } from './icons';
+import { ArrowUpRightIcon, CloseIcon, PlayIcon } from './icons';
 
 const RoverDrive = dynamic(() => import('./RoverDrive'), { ssr: false });
-const ParserDemo = dynamic(() => import('./ParserDemo'), { ssr: false });
 
 /** FoldRide's visuals are withheld while the patent is pending, so it gets a typographic cover. */
 function PatentCover() {
   return (
     <div
-      className="flex h-full w-full flex-col items-center justify-center gap-3 px-6 pb-4 pt-12 text-center"
+      className="flex h-full w-full flex-col items-center justify-center gap-3 px-6 pb-12 pt-5 text-center"
       style={{
         background:
           'radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), var(--surface-2)',
@@ -45,11 +44,11 @@ function CaseStudyDialog({ project, dialogRef }: { project: Project; dialogRef: 
       }}
     >
       <div className="flex items-center justify-between px-6 py-4" style={{ borderBottom: '1px solid var(--border)' }}>
-        <span className="eyebrow">Case study</span>
+        <span className="eyebrow">Project details</span>
         <button
           type="button"
           onClick={close}
-          aria-label="Close case study"
+          aria-label="Close project details"
           className="icon-btn -mr-2"
         >
           <CloseIcon />
@@ -111,12 +110,19 @@ function CaseStudyDialog({ project, dialogRef }: { project: Project; dialogRef: 
               <span key={t} className="chip">{t}</span>
             ))}
           </div>
-          {project.link && (
-            <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary min-h-10 text-sm">
-              {project.linkText ?? 'Learn more'}
-              <ArrowUpRightIcon width={16} height={16} />
-            </a>
-          )}
+          <div className="flex items-center gap-4">
+            {project.sideLink && project.sideLink.href !== project.link && (
+              <a href={project.sideLink.href} target="_blank" rel="noopener noreferrer" className="link text-sm font-medium">
+                {project.sideLink.label}
+              </a>
+            )}
+            {project.link && (
+              <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary min-h-10 text-sm">
+                {project.linkText ?? 'Learn more'}
+                <ArrowUpRightIcon width={16} height={16} />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </dialog>
@@ -176,7 +182,7 @@ function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article
-      id={demo?.hash}
+      id={demo?.hash ?? project.id}
       className="card flex scroll-mt-24 flex-col overflow-hidden transition-colors hover:border-[var(--subtle)]"
       onPointerEnter={warmCaseStudy}
     >
@@ -186,18 +192,18 @@ function ProjectCard({ project }: { project: Project }) {
             src={project.image.src}
             alt={project.image.alt}
             fill
-            sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 1120px) 360px, (min-width: 768px) 50vw, 100vw"
             className="object-cover"
           />
         ) : (
           <PatentCover />
         )}
-        <span className="chip absolute left-3 top-3" style={{ background: 'var(--surface)' }}>
+        <span className="chip absolute bottom-3 left-3" style={{ background: 'var(--surface)' }}>
           {project.category}
         </span>
         {/* The patent cover already states its own status. */}
         {project.image && (
-          <span className="chip absolute right-3 top-3" style={{ background: 'var(--surface)' }}>
+          <span className="chip absolute bottom-3 right-3" style={{ background: 'var(--surface)' }}>
             {project.status}
           </span>
         )}
@@ -205,16 +211,35 @@ function ProjectCard({ project }: { project: Project }) {
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <p className="subtle text-sm">{project.context}</p>
-        <h3 className="mt-1 text-[1.3rem] font-semibold tracking-tight">{project.title}</h3>
+        <div className="mt-1 flex items-baseline justify-between gap-3">
+          <h3 className="text-[1.3rem] font-semibold tracking-tight">{project.title}</h3>
+          {project.sideLink && (
+            <a
+              href={project.sideLink.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="accent-text inline-flex shrink-0 items-center gap-0.5 text-sm font-medium hover:underline"
+            >
+              {project.sideLink.label}
+              <ArrowUpRightIcon width={14} height={14} />
+            </a>
+          )}
+        </div>
         <p className="muted mt-2">{project.summary}</p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="chip-line mt-4">
           {project.metrics.map((m) => (
             <span key={m} className="chip chip-accent">{m}</span>
           ))}
         </div>
 
         <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-6">
+          {!demo && project.link && (
+            <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary min-h-10 px-4 text-sm">
+              {project.linkText}
+              <ArrowUpRightIcon width={15} height={15} />
+            </a>
+          )}
           {demo && (
             <button type="button" onClick={() => demoRef.current?.open()} className="btn btn-primary min-h-10 px-4 text-sm">
               <PlayIcon width={14} height={14} />
@@ -224,11 +249,10 @@ function ProjectCard({ project }: { project: Project }) {
           <button
             type="button"
             onClick={openCaseStudy}
-            aria-label={`${demo ? 'Case study' : 'Read case study'}: ${project.title}`}
+            aria-label={`Read more about ${project.title}`}
             className="btn btn-secondary min-h-10 px-4 text-sm"
           >
-            {demo ? 'Case study' : 'Read case study'}
-            {!demo && <ArrowRightIcon width={16} height={16} />}
+            Read more
           </button>
         </div>
       </div>
@@ -236,16 +260,12 @@ function ProjectCard({ project }: { project: Project }) {
       <CaseStudyDialog project={project} dialogRef={dialogRef} />
       {demo && (
         <DemoDialog ref={demoRef} title={demo.title} description={demo.description} onClose={clearHash}>
-          {demo.kind === 'rover' ? (
-            <RoverDrive
-              onCaseStudy={() => {
-                demoRef.current?.close();
-                dialogRef.current?.showModal();
-              }}
-            />
-          ) : (
-            <ParserDemo liveUrl={project.link!} />
-          )}
+          <RoverDrive
+            onCaseStudy={() => {
+              demoRef.current?.close();
+              dialogRef.current?.showModal();
+            }}
+          />
         </DemoDialog>
       )}
     </article>
@@ -257,28 +277,29 @@ export default function Projects() {
     <Section
       id="projects"
       title="Projects"
-      description="A tested LLM product, a patent-pending consumer device, and a NASA-mentored rover."
+      description="A live web app, a patent-pending consumer device, and a NASA-mentored rover."
     >
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2 min-[70rem]:grid-cols-3">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
       </div>
 
-      {additionalProjects.map((mini) => (
-        <div key={mini.id} className="card mt-5 flex flex-col gap-2 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6">
-          <div>
-            <p className="subtle text-sm">Also built</p>
-            <h3 className="font-semibold">{mini.title}</h3>
-            <p className="muted mt-1 max-w-[70ch] text-[0.95rem]">{mini.description}</p>
-          </div>
-          <div className="flex flex-shrink-0 flex-wrap gap-2">
-            {mini.tags.map((t) => (
-              <span key={t} className="chip">{t}</span>
-            ))}
-          </div>
-        </div>
-      ))}
+      <h3 className="eyebrow mt-10">Also built</h3>
+      <div className="mt-4 grid gap-5 md:grid-cols-2">
+        {additionalProjects.map((mini) => (
+          <article key={mini.id} className="card flex flex-col p-5 sm:p-6">
+            {mini.context && <p className="subtle text-sm">{mini.context}</p>}
+            <h4 className="text-[1.1rem] font-semibold tracking-tight">{mini.title}</h4>
+            <p className="muted mt-2 text-[0.95rem]">{mini.description}</p>
+            <div className="mt-auto flex flex-wrap gap-2 pt-4">
+              {mini.tags.map((t) => (
+                <span key={t} className="chip">{t}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
     </Section>
   );
 }

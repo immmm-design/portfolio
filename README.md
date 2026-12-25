@@ -9,10 +9,10 @@ Built for a recruiter's first 30 seconds, following patterns shared by strong pe
 - **Hero answers "who is this?" at a glance**: name, one-line pitch, two clear actions (view work, download resume), location, degree, and a photo card showing the most recent role. The background ripples quietly under the cursor.
 - **Credibility strip** of recognizable employers, customers, and programs.
 - **Experience** as compact cards (summary plus key figures) that lift on hover and expand to the full bullets.
-- **Projects** as image cards that open case studies in an accessible dialog: Problem, My role, What I did, Outcome.
-- **Palette**: charcoal with a gold accent. Dark is the default; the theme toggle switches to a light version.
+- **Projects** as image cards with direct links; "Read more" opens the details in an accessible dialog: Problem, My role, What I did, Outcome.
+- **Palette**: charcoal with a light blue accent. Dark is the default; the light version uses a deeper shade of the same blue.
 - **Type**: Fraunces (display serif) for the name and section titles, Geist for everything else.
-- **Brand**: the "IM" monogram on a gold tile, used in the nav, footer, favicon, and link-preview card.
+- **Brand**: the "IM" monogram on a light blue tile, used in the nav, footer, favicon, and link-preview card.
 - **Motion**: a single entrance on the hero, then motion only where it explains something. UI transitions stay under about 300ms and reduced-motion preferences are respected.
 
 ### Hands-on pieces
@@ -20,10 +20,9 @@ Built for a recruiter's first 30 seconds, following patterns shared by strong pe
 | Where | What it does | What it stands for |
 | --- | --- | --- |
 | NASA project | Drive Hermes and find four survey markers (`/#drive-the-rover`) | Independent wheel control, electrical subsystem |
-| PerkPulse project | Scripted walkthrough of the parser (`/#run-the-parser`) | Structured output, confidence, human review |
 | How I work | One part goes from sketch to drawing to stress test to finished component. Hover a card, press a dot, or drag the part | The four-stage process |
 
-The two demo links open their demo directly, so they can be sent to someone as is. The rover and parser are labelled as simplified versions on the page.
+The rover link opens the demo directly, so it can be sent to someone as is. It is labelled as a simplified simulation on the page.
 
 three.js loads only when the rover opens, and the hero ripples load on the first cursor movement and render only while something moves. Both fall back to static content without WebGL.
 
@@ -54,7 +53,6 @@ portfolio/
 │   ├── Projects.tsx        # Project cards, case-study and demo dialogs
 │   ├── DemoDialog.tsx      # Shared shell for the project demos
 │   ├── RoverDrive.tsx      # Rover demo: controls and readouts
-│   ├── ParserDemo.tsx      # PerkPulse parser walkthrough
 │   ├── ProductPhilosophy.tsx  # "How I work"
 │   ├── ProcessLine.tsx     # The part that travels through the four stages
 │   ├── About.tsx           # About
@@ -124,7 +122,6 @@ All content is stored in the `data/` folder as TypeScript files. To update:
 5. **Education**: Update degrees in `data/education.ts`
 6. **Experience cards** show `summary` and `highlights`; the full `bullets` appear when expanded
 7. **Projects** each carry a `caseStudy` (problem, role, work, outcome), an optional `image` in `public/projects/`, and an optional hands-on `demo`
-8. **Parser examples** live in `data/parserExamples.ts`
 
 Wrap a phrase in `**double asterisks**` inside an experience or project bullet to emphasize it. Use it sparingly, on the one figure per bullet a reader should catch while skimming.
 
@@ -159,7 +156,7 @@ To add a new project, simply add an object to the `projects` array in `data/proj
 }
 ```
 
-Cards render in array order; the case study opens from the card.
+Cards render in array order. The two projects linked from the hero are listed in `components/Hero.tsx`.
 
 ## Deployment
 

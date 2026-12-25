@@ -35,7 +35,9 @@ export interface Project {
   image?: { src: string; alt: string; credit?: string };
   caseStudy: CaseStudy;
   /** Hands-on demo offered on the card. */
-  demo?: { kind: 'rover' | 'parser'; /** Opens the demo when it is the URL hash. */ hash: string; action: string; title: string; description: string };
+  demo?: { /** Opens the demo when it is the URL hash. */ hash: string; action: string; title: string; description: string };
+  /** Second outside link, shown beside the card title. */
+  sideLink?: { label: string; href: string };
   link?: string;
   linkText?: string;
 }
@@ -43,6 +45,7 @@ export interface Project {
 export interface MiniProject {
   id: string;
   title: string;
+  context?: string;
   description: string;
   tags: string[];
 }

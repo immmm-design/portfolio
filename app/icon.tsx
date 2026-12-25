@@ -3,7 +3,7 @@ import { ImageResponse } from 'next/og';
 export const size = { width: 64, height: 64 };
 export const contentType = 'image/png';
 
-// The site's monogram: dark initials on the gold tile.
+// The site's monogram: dark initials on the light blue tile.
 export default function Icon() {
   return new ImageResponse(
     (
@@ -14,9 +14,9 @@ export default function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#f2b544',
+          background: '#8cc8ff',
           borderRadius: 16,
-          color: '#1a1206',
+          color: '#08203a',
           fontSize: 30,
           fontWeight: 700,
           letterSpacing: -1,

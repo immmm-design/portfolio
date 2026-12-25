@@ -1,5 +1,8 @@
 import { Project, MiniProject } from '@/types';
 
+const NASA_PAGE =
+  'https://psyche.ssl.berkeley.edu/get-involved/capstone-projects/capstone-projects-tungsten-class/robotic-explorer-for-hypothesized-surfaces-asu-f/';
+
 // Every figure here comes from the resume. Case studies follow the
 // problem / role / work / outcome shape hiring managers expect.
 export const projects: Project[] = [
@@ -8,38 +11,33 @@ export const projects: Project[] = [
     title: 'PerkPulse AI',
     category: 'AI product',
     role: 'Creator & Product Lead',
-    context: 'Columbia M.S. project, May 2026',
-    status: 'Live prototype',
-    summary: 'An LLM app that turns dense credit card guides into benefits you actually use.',
+    context: 'Columbia M.S. project, 2026',
+    status: 'Live app',
+    summary: 'Puts every credit card perk on one calendar, so you use it before it expires.',
     metrics: ['20/20 valid outputs', '28/30 correct categories'],
-    tags: ['Next.js', 'TypeScript', 'Supabase', 'GPT-4o-mini'],
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'LLM parsing'],
     image: {
-      src: '/projects/perkpulse.jpg',
-      alt: 'PerkPulse dashboard showing the next best action and benefits available this period',
+      src: '/projects/perkpulse-app.jpg',
+      alt: 'PerkPulse home page: "Your card credits expire. See which, and when." above a timeline of card credits',
     },
     caseStudy: {
       problem:
-        'Cardholders leave benefits unused because the details are buried in dense issuer guides.',
+        'Premium cards pay people back in small credits that reset on different days. Miss a date and the money is gone.',
       role: 'Creator and product lead. Built solo with Claude Code as a Columbia M.S. project.',
       work: [
-        'Turned each issuer guide into **13 structured fields** and a short list of monthly actions.',
-        'Built and deployed on Next.js, TypeScript, and Supabase PostgreSQL, with automated GitHub-to-Vercel CI/CD releases.',
-        'Added schema-constrained JSON, confidence ratings, human review, and fallback logic to 2 GPT-4o-mini workflows.',
+        'Put every credit on **one twelve-month timeline** that shows what was used, missed, and about to expire.',
+        'Added a card advisor that ranks cards for a purchase, and a calendar export for every deadline.',
+        'Turned issuer fine print into **13 structured fields**, with schema-constrained JSON, confidence ratings, human review, and fallback logic.',
+        'Shipped on Next.js, TypeScript, and Supabase PostgreSQL, with automated GitHub-to-Vercel releases.',
       ],
       outcome: [
-        'Reached **20/20 valid outputs** and **28/30 correct category detections** in controlled tests.',
-        'Shipped as a live prototype.',
+        'Reached **20/20 valid outputs** and **28/30 correct category detections** in controlled tests of the original GPT-4o-mini workflows.',
+        'Live now with a sample wallet, no sign-up needed.',
       ],
     },
-    demo: {
-      kind: 'parser',
-      hash: 'run-the-parser',
-      action: 'Run the parser',
-      title: 'Benefit text in, structured data out',
-      description: 'Pick a line of credit card fine print and parse it.',
-    },
     link: 'https://perk-pulse-zeta.vercel.app/',
-    linkText: 'Open live prototype',
+    linkText: 'Open the app',
+    sideLink: { label: 'GitHub', href: 'https://github.com/immmm-design/PerkPulse' },
   },
   {
     id: 'foldride',
@@ -94,21 +92,30 @@ export const projects: Project[] = [
       outcome: ['Delivered the prototype and tested it on Earth-analog terrain.'],
     },
     demo: {
-      kind: 'rover',
       hash: 'drive-the-rover',
       action: 'Drive the rover',
       title: 'Drive Hermes',
       description: 'A simplified simulation of our rover on a pocket-sized Psyche.',
     },
-    link: 'https://psyche.ssl.berkeley.edu/get-involved/capstone-projects/capstone-projects-tungsten-class/robotic-explorer-for-hypothesized-surfaces-asu-f/',
-    linkText: 'View on the NASA Psyche site',
+    link: NASA_PAGE,
+    linkText: 'Open the NASA page',
+    sideLink: { label: 'NASA page', href: NASA_PAGE },
   },
 ];
 
 export const additionalProjects: MiniProject[] = [
   {
+    id: 'asl-translator',
+    title: 'Live ASL translator',
+    context: 'Columbia, AI for Good',
+    description:
+      'An avatar that translates English into American Sign Language live, so an event can put it on a screen in front of the crowd. I came up with the idea after hearing about unqualified interpreters at major events, and built it with a teammate.',
+    tags: ['AI for Good', 'Accessibility'],
+  },
+  {
     id: 'solar-hat',
     title: 'Wearable heat-stroke prevention prototype',
+    context: 'Embedded hardware',
     description:
       'Arduino-based hat with temperature and humidity sensors, a custom Cadence PCB, and threshold alerts for outdoor workers. Early survey feedback showed initial interest.',
     tags: ['Embedded systems', 'PCB design'],

@@ -1,5 +1,5 @@
 /**
- * "IM" monogram: the initials set in the display serif on a gold tile.
+ * "IM" monogram: the initials set in the display serif on an accent tile.
  * The favicon (app/icon.tsx) draws the same mark.
  */
 export default function Logo({ size = 36 }: { size?: number }) {
