@@ -35,8 +35,17 @@ export default function Experience() {
         {experiences.map((exp, index) => {
           const isOpen = !!open[exp.id];
           const panelId = `exp-${exp.id}-details`;
+          const toggle = () => setOpen((s) => ({ ...s, [exp.id]: !isOpen }));
           return (
-            <li key={exp.id} className="card card-lift p-5 sm:p-7">
+            <li
+              key={exp.id}
+              className="card card-lift cursor-pointer p-5 sm:p-7"
+              onClick={(event) => {
+                // The button handles itself, and selecting text should not toggle the card.
+                if ((event.target as Element).closest('a, button') || window.getSelection()?.toString()) return;
+                toggle();
+              }}
+            >
               <div className="flex gap-4 sm:gap-5">
                 <span
                   aria-hidden
@@ -72,7 +81,7 @@ export default function Experience() {
 
                   <button
                     type="button"
-                    onClick={() => setOpen((s) => ({ ...s, [exp.id]: !isOpen }))}
+                    onClick={toggle}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     className="accent-text mt-3 inline-flex min-h-9 items-center gap-1 text-sm font-semibold"
