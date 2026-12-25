@@ -58,8 +58,8 @@ export default function Contact() {
           <div>
             <h2 className="display text-[clamp(2.4rem,5vw,3.5rem)]">Let&apos;s talk</h2>
             <p className="muted mt-4 max-w-[40ch] text-[1.05rem]">
-              If you work on robotics, hardware, manufacturing, or AI products, I&apos;d like to hear from
-              you.
+              If you&apos;re building something that has to work in the real world, I&apos;d love to hear
+              about it.
             </p>
             <p className="subtle mt-2 text-sm">New York, NY</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">

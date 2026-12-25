@@ -9,7 +9,7 @@ Built for a recruiter's first 30 seconds, following patterns shared by strong pe
 - **Hero answers "who is this?" at a glance**: name, one-line pitch, two clear actions (view work, download resume), location, degree, and a photo card showing the most recent role. The background ripples quietly under the cursor.
 - **Credibility strip** of recognizable employers, customers, and programs.
 - **Experience** as compact cards (summary plus key figures) that lift on hover and expand to the full bullets.
-- **Projects** as image cards with direct links; "Read more" opens the details in an accessible dialog: Problem, My role, What I did, Outcome.
+- **Projects** as image cards with direct links; pressing anywhere else on a card opens the details in an accessible dialog: Problem, My role, What I did, Outcome.
 - **Palette**: charcoal with a light blue accent. Dark is the default; the light version uses a deeper shade of the same blue.
 - **Type**: Fraunces (display serif) for the name and section titles, Geist for everything else.
 - **Brand**: the "IM" monogram on a light blue tile, used in the nav, footer, favicon, and link-preview card.
@@ -156,7 +156,7 @@ To add a new project, simply add an object to the `projects` array in `data/proj
 }
 ```
 
-Cards render in array order. The two projects linked from the hero are listed in `components/Hero.tsx`.
+Cards render in array order.
 
 ## Deployment
 

@@ -6,6 +6,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       'Customer discovery',
       'Requirements and PRDs',
+      'Roadmaps',
       'Prioritization',
       'Agile',
       'Stakeholder management',
@@ -18,7 +19,10 @@ export const skillGroups: SkillGroup[] = [
       'New Product Introduction (NPI)',
       'Design for Manufacturing (DFM)',
       'Supplier evaluation',
+      'Supplier qualification',
       'Root cause analysis',
+      '8D',
+      'FMEA',
       'BOM and costing',
       'Mechatronics',
       'Embedded systems',

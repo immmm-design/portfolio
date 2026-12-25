@@ -1,8 +1,7 @@
 import Image from 'next/image';
 import { siteConfig } from '@/data/config';
-import { projects } from '@/data/projects';
 import RippleSurface from './RippleSurface';
-import { ArrowRightIcon, ArrowUpRightIcon, DownloadIcon, LinkedInIcon, PinIcon } from './icons';
+import { ArrowRightIcon, DownloadIcon, LinkedInIcon, PinIcon } from './icons';
 
 // Names a recruiter recognizes: employers, customers supported, programs.
 const workedWith = [
@@ -13,12 +12,6 @@ const workedWith = [
   'NASA Psyche',
   'Columbia University',
 ];
-
-// Straight to the work, for anyone who will not scroll that far.
-const featured = [
-  { id: 'perkpulse', note: 'Open the live app' },
-  { id: 'nasa-psyche', note: 'See the NASA page' },
-].map(({ id, note }) => ({ note, project: projects.find((p) => p.id === id)! }));
 
 const delay = (d: number) => ({ '--d': d }) as React.CSSProperties;
 
@@ -55,28 +48,7 @@ export default function Hero() {
               </a>
             </div>
 
-            <ul className="rise mt-8 grid max-w-[40rem] gap-3 sm:grid-cols-2" style={delay(4)}>
-              {featured.map(({ project, note }) => (
-                <li key={project.id}>
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="card card-lift flex items-center gap-3 p-2.5">
-                    <Image
-                      src={project.image!.src}
-                      alt=""
-                      width={154}
-                      height={96}
-                      className="h-12 w-[4.8rem] shrink-0 rounded-lg object-cover"
-                    />
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[0.95rem] font-semibold leading-snug">{project.title}</span>
-                      <span className="muted block text-sm">{note}</span>
-                    </span>
-                    <ArrowUpRightIcon width={17} height={17} className="accent-text mr-1.5 shrink-0" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <ul className="subtle rise mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm" style={delay(5)}>
+            <ul className="subtle rise mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm" style={delay(4)}>
               <li className="inline-flex items-center gap-1.5">
                 <PinIcon width={16} height={16} />
                 New York, NY

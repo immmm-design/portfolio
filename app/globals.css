@@ -554,6 +554,8 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 
 /* Case-study dialog */
+dialog.case-study:focus { outline: none; }
+
 dialog.case-study {
   margin: auto;
   padding: 0;
@@ -613,6 +615,12 @@ dialog.demo-dialog[open]::backdrop { opacity: 1; transition-duration: 280ms; }
     border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
     box-shadow: var(--shadow);
   }
+}
+
+.read-more-arrow { transition: transform 200ms var(--ease-out); }
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover .read-more-arrow { transform: translateX(4px); }
 }
 
 .reveal-panel {

@@ -1,40 +1,52 @@
 import Section from './Section';
 
+// What the work looked like on the ground, in numbers from the resume.
+const facts = [
+  { figure: '10', text: 'automated factories walked across China, finding out who could actually build what our customers needed' },
+  { figure: '2', text: 'robotic welding cells I helped set up, now running in production' },
+  { figure: '20+', text: 'clients in my consulting practice, and I never lost one' },
+];
+
 export default function About() {
   return (
     <Section id="about" title="About">
-      <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
-        <div className="max-w-[62ch] space-y-5 text-[1.1rem] leading-[1.7]">
-          <p>
-            I&apos;m a robotics engineer who moved into product because the hardest problems I kept
-            running into were not technical. They were about deciding what to build, for whom, and
-            under which constraints.
+      <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+        <div>
+          <p className="text-pretty text-[clamp(1.35rem,2.3vw,1.75rem)] font-medium leading-[1.4] tracking-tight">
+            I like taking a messy problem, turning it into clear requirements, and staying close to
+            engineering and suppliers until it ships.
           </p>
-          <p className="muted">
-            My edge is fluency across the whole chain: customer requirements, engineering
-            trade-offs, and manufacturing reality. I&apos;ve worked each of those firsthand, from
-            factory evaluations in China to delivering software for clients to filing a patent
-            application for a product of my own.
-          </p>
+          <div className="muted mt-6 max-w-[62ch] space-y-4 text-[1.05rem] leading-[1.7]">
+            <p>
+              I&apos;m a robotics engineer who moved into product, because the hardest questions I kept
+              running into were rarely technical. They were about what to build, for whom, and under
+              which constraints.
+            </p>
+            <p>
+              For a NASA Psyche student project, I came up with the rover concept and led the team that
+              built the prototype. I also invented FoldRide Pro, a patent-pending foldable electric
+              skateboard, and built PerkPulse AI, an app that helps people use their credit card perks
+              before they expire.
+            </p>
+            <p>
+              Off the clock, I&apos;m a three-time national junior swimming champion from Ukraine. I&apos;ve
+              studied and worked in three countries, and I speak English, Russian, and Ukrainian.
+            </p>
+          </div>
         </div>
 
-        <div className="space-y-4">
-          <div className="card p-6">
-            <p className="eyebrow accent-text">What I focus on</p>
-            <p className="mt-2 text-[1.05rem] font-medium">
-              Product work in robotics, hardware, manufacturing, and AI, where engineering depth and
-              customer focus both matter.
-            </p>
-          </div>
-          <div className="card p-6">
-            <p className="eyebrow">Off the clock</p>
-            <p className="muted mt-2 text-[0.95rem]">
-              Ukrainian, three-time national junior swimming champion and former swim captain at Lake
-              Forest Academy. Educated and employed across three countries, fluent in English, Russian,
-              and Ukrainian.
-            </p>
-          </div>
-        </div>
+        <dl className="card self-start px-6 py-2 sm:px-7">
+          {facts.map(({ figure, text }, i) => (
+            <div
+              key={figure}
+              className="grid grid-cols-[4.6rem_1fr] items-center gap-4 py-6"
+              style={i ? { borderTop: '1px solid var(--border)' } : undefined}
+            >
+              <dt className="display accent-text text-[2.6rem]">{figure}</dt>
+              <dd className="text-pretty text-[0.98rem] leading-[1.55]">{text}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </Section>
   );

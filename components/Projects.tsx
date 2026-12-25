@@ -8,7 +8,7 @@ import type { Project } from '@/types';
 import DemoDialog, { type DemoHandle } from './DemoDialog';
 import RichText from './RichText';
 import Section from './Section';
-import { ArrowUpRightIcon, CloseIcon, PlayIcon } from './icons';
+import { ArrowRightIcon, ArrowUpRightIcon, CloseIcon, PlayIcon } from './icons';
 
 const RoverDrive = dynamic(() => import('./RoverDrive'), { ssr: false });
 
@@ -29,6 +29,26 @@ function PatentCover() {
   );
 }
 
+/** Focus the dialog itself, so opening it by mouse does not ring the close button. */
+function show(dialog: HTMLDialogElement) {
+  dialog.showModal();
+  dialog.focus({ preventScroll: true });
+}
+
+function OutsideLink({ href, label, primary }: { href: string; label: string; primary?: boolean }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`btn ${primary ? 'btn-primary' : 'btn-secondary'} min-h-10 px-3 text-sm`}
+    >
+      {label}
+      <ArrowUpRightIcon width={15} height={15} />
+    </a>
+  );
+}
+
 function CaseStudyDialog({ project, dialogRef }: { project: Project; dialogRef: React.RefObject<HTMLDialogElement | null> }) {
   const titleId = `cs-${project.id}-title`;
   const close = () => dialogRef.current?.close();
@@ -38,6 +58,7 @@ function CaseStudyDialog({ project, dialogRef }: { project: Project; dialogRef: 
     <dialog
       ref={dialogRef}
       className="case-study"
+      tabIndex={-1}
       aria-labelledby={titleId}
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
@@ -63,6 +84,14 @@ function CaseStudyDialog({ project, dialogRef }: { project: Project; dialogRef: 
         <p className="muted mt-1">
           {project.role}. {project.context}.
         </p>
+        {project.link && (
+          <div className="mt-5 flex flex-wrap gap-2">
+            <OutsideLink href={project.link} label={project.linkText!} primary />
+            {project.sideLink && project.sideLink.href !== project.link && (
+              <OutsideLink href={project.sideLink.href} label={project.sideLink.label} />
+            )}
+          </div>
+        )}
 
         {project.image && (
           <figure className="mt-6 overflow-hidden rounded-xl" style={{ border: '1px solid var(--border)' }}>
@@ -104,24 +133,11 @@ function CaseStudyDialog({ project, dialogRef }: { project: Project; dialogRef: 
           </div>
         </dl>
 
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 pt-6" style={{ borderTop: '1px solid var(--border)' }}>
+        <div className="mt-7 pt-6" style={{ borderTop: '1px solid var(--border)' }}>
           <div className="flex flex-wrap gap-2">
             {project.tags.map((t) => (
               <span key={t} className="chip">{t}</span>
             ))}
-          </div>
-          <div className="flex items-center gap-4">
-            {project.sideLink && project.sideLink.href !== project.link && (
-              <a href={project.sideLink.href} target="_blank" rel="noopener noreferrer" className="link text-sm font-medium">
-                {project.sideLink.label}
-              </a>
-            )}
-            {project.link && (
-              <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary min-h-10 text-sm">
-                {project.linkText ?? 'Learn more'}
-                <ArrowUpRightIcon width={16} height={16} />
-              </a>
-            )}
           </div>
         </div>
       </div>
@@ -159,19 +175,28 @@ function ProjectCard({ project }: { project: Project }) {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!dialog) return;
     if (!cover || !picture?.complete || !picture.naturalWidth || calm || !('startViewTransition' in document)) {
-      dialog.showModal();
+      show(dialog);
       return;
     }
     cover.style.viewTransitionName = 'project-cover';
     document
       .startViewTransition(() => {
         cover.style.viewTransitionName = '';
-        dialog.showModal();
+        show(dialog);
         picture.style.viewTransitionName = 'project-cover';
       })
       .finished.finally(() => {
         picture.style.viewTransitionName = '';
       });
+  };
+
+  /** Anywhere on the card opens the details, except its own links and buttons. */
+  const openFromCard = (event: React.MouseEvent) => {
+    // The dialogs sit inside the card, so their clicks arrive here too.
+    if ((event.target as Element).closest('a, button, dialog')) return;
+    // Selecting text on the card is not a request to open it.
+    if (window.getSelection()?.toString()) return;
+    openCaseStudy();
   };
 
   /** Fetch the large picture on intent, ready for the transition above. */
@@ -183,8 +208,9 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <article
       id={demo?.hash ?? project.id}
-      className="card flex scroll-mt-24 flex-col overflow-hidden transition-colors hover:border-[var(--subtle)]"
+      className="card card-lift project-card flex scroll-mt-24 cursor-pointer flex-col overflow-hidden"
       onPointerEnter={warmCaseStudy}
+      onClick={openFromCard}
     >
       <div ref={coverRef} className="relative aspect-[16/10] overflow-hidden" style={{ borderBottom: '1px solid var(--border)' }}>
         {project.image ? (
@@ -211,20 +237,7 @@ function ProjectCard({ project }: { project: Project }) {
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <p className="subtle text-sm">{project.context}</p>
-        <div className="mt-1 flex items-baseline justify-between gap-3">
-          <h3 className="text-[1.3rem] font-semibold tracking-tight">{project.title}</h3>
-          {project.sideLink && (
-            <a
-              href={project.sideLink.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="accent-text inline-flex shrink-0 items-center gap-0.5 text-sm font-medium hover:underline"
-            >
-              {project.sideLink.label}
-              <ArrowUpRightIcon width={14} height={14} />
-            </a>
-          )}
-        </div>
+        <h3 className="mt-1 text-[1.3rem] font-semibold tracking-tight">{project.title}</h3>
         <p className="muted mt-2">{project.summary}</p>
 
         <div className="chip-line mt-4">
@@ -233,26 +246,28 @@ function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
 
-        <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-6">
-          {!demo && project.link && (
-            <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary min-h-10 px-4 text-sm">
-              {project.linkText}
-              <ArrowUpRightIcon width={15} height={15} />
-            </a>
-          )}
-          {demo && (
-            <button type="button" onClick={() => demoRef.current?.open()} className="btn btn-primary min-h-10 px-4 text-sm">
-              <PlayIcon width={14} height={14} />
-              {demo.action}
-            </button>
+        <div className="mt-auto pt-6">
+          {(project.link || demo) && (
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              {demo ? (
+                <button type="button" onClick={() => demoRef.current?.open()} className="btn btn-primary min-h-10 px-3 text-sm">
+                  <PlayIcon width={14} height={14} />
+                  {demo.action}
+                </button>
+              ) : (
+                <OutsideLink href={project.link!} label={project.linkText!} primary />
+              )}
+              {project.sideLink && <OutsideLink href={project.sideLink.href} label={project.sideLink.label} />}
+            </div>
           )}
           <button
             type="button"
             onClick={openCaseStudy}
             aria-label={`Read more about ${project.title}`}
-            className="btn btn-secondary min-h-10 px-4 text-sm"
+            className="accent-text inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold"
           >
             Read more
+            <ArrowRightIcon width={16} height={16} className="read-more-arrow" />
           </button>
         </div>
       </div>
@@ -263,7 +278,7 @@ function ProjectCard({ project }: { project: Project }) {
           <RoverDrive
             onCaseStudy={() => {
               demoRef.current?.close();
-              dialogRef.current?.showModal();
+              if (dialogRef.current) show(dialogRef.current);
             }}
           />
         </DemoDialog>
