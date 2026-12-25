@@ -43,9 +43,6 @@ export default function Hero() {
                 <DownloadIcon width={17} height={17} />
                 Download resume
               </a>
-              <a href="#drive-the-rover" className="link self-center text-[0.95rem] font-medium sm:ml-2">
-                Drive the rover
-              </a>
             </div>
 
             <ul className="subtle rise mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm" style={delay(4)}>
