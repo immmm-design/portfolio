@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Ivan Makarenko, Technical Product Manager';
+export const alt = 'Ivan Makarenko, Product Manager';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -40,8 +40,8 @@ export default async function OpengraphImage() {
           </div>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -2, lineHeight: 1 }}>Ivan Makarenko</div>
-            <div style={{ fontSize: 34, color: TEXT, marginTop: 22 }}>Technical Product Manager</div>
-            <div style={{ fontSize: 26, color: MUTED, marginTop: 10 }}>Robotics, manufacturing, and AI-enabled products</div>
+            <div style={{ fontSize: 34, color: TEXT, marginTop: 22 }}>Product Manager</div>
+            <div style={{ fontSize: 26, color: MUTED, marginTop: 10 }}>AI tools, web apps, and hardware products</div>
           </div>
           <div style={{ display: 'flex', fontSize: 24, color: MUTED }}>M.S. Columbia University. New York, NY</div>
         </div>
