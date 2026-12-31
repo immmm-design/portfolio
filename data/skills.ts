@@ -14,6 +14,27 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    title: 'AI & Software',
+    skills: [
+      'Claude Code',
+      'AI workflows',
+      'Prompt design',
+      'MCP',
+      'REST APIs',
+      'Python',
+      'SQL',
+      'TypeScript',
+      'Next.js',
+      'PostgreSQL',
+      'Git',
+      'Automated testing',
+    ],
+  },
+  {
+    title: 'Data & Tools',
+    skills: ['Tableau', 'Excel', 'Google Sheets', 'Jira', 'Miro'],
+  },
+  {
     title: 'Engineering & Hardware',
     skills: [
       'New Product Introduction (NPI)',
@@ -28,26 +49,13 @@ export const skillGroups: SkillGroup[] = [
       'Embedded systems',
       'SolidWorks',
       'Revit',
-    ],
-  },
-  {
-    title: 'Tools',
-    skills: [
-      'Python',
-      'SQL',
       'C/C++',
-      'TypeScript',
-      'Claude Code',
-      'OpenAI API',
-      'Jira',
-      'Git',
-      'Excel',
-      'Tableau',
     ],
   },
   {
     title: 'Certifications',
     skills: [
+      'ASU Coding for Data, SQL and Python (2024)',
       'Google Foundations of Project Management (2026)',
       'Google AI Essentials (2026)',
     ],
