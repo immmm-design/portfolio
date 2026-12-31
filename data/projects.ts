@@ -106,14 +106,6 @@ export const projects: Project[] = [
 
 export const additionalProjects: MiniProject[] = [
   {
-    id: 'job-board-scanner',
-    title: 'Job board scanner',
-    context: 'Personal tool, 2026',
-    description:
-      'Reads 172 company job boards through the Ashby, Greenhouse, and Lever APIs and writes one ranked report. Code settles the clear cuts on pay, experience, and title, and AI reads only what needs judgment. After one report went out without its links, I added a script that blocks any report with a missing link or a wrong role count. Built with Claude Code, with 927 automated tests.',
-    tags: ['Python', 'REST APIs', 'AI workflow', 'Claude Code'],
-  },
-  {
     id: 'stock-list-assistant',
     title: 'Stock list assistant',
     context: 'Personal tool, 2026',
