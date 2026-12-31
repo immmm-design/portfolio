@@ -4,7 +4,7 @@ import Section from './Section';
 const facts = [
   { figure: '10', text: 'automated factories walked across China, finding out who could actually build what our customers needed' },
   { figure: '2', text: 'robotic welding cells I helped set up, now running in production' },
-  { figure: '20+', text: 'clients in my consulting practice, and I never lost one' },
+  { figure: '20+', text: 'retainer clients in my consulting practice, with me as their main contact' },
 ];
 
 export default function About() {
@@ -14,7 +14,7 @@ export default function About() {
         <div>
           <p className="text-pretty text-[clamp(1.35rem,2.3vw,1.75rem)] font-medium leading-[1.4] tracking-tight">
             I like taking a messy problem, turning it into clear requirements, and staying close to
-            engineering and suppliers until it ships.
+            the people building it until it works.
           </p>
           <div className="muted mt-6 max-w-[62ch] space-y-4 text-[1.05rem] leading-[1.7]">
             <p>
@@ -24,9 +24,9 @@ export default function About() {
             </p>
             <p>
               For a NASA Psyche student project, I came up with the rover concept and led the team that
-              built the prototype. I also invented FoldRide Pro, a patent-pending foldable electric
-              skateboard, and built PerkPulse AI, an app that helps people use their credit card perks
-              before they expire.
+              prototyped and tested it. I also invented FoldRide Pro, a patent-pending foldable electric
+              skateboard. With Claude Code I built PerkPulse, an app that helps people use their credit
+              card perks before they expire, and the AI tools I use myself.
             </p>
             <p>
               Off the clock, I&apos;m a three-time national junior swimming champion from Ukraine. I&apos;ve

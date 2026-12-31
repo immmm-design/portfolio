@@ -5,7 +5,6 @@ import { ArrowRightIcon, DownloadIcon, LinkedInIcon, PinIcon } from './icons';
 // Names a recruiter recognizes: employers, customers supported, programs.
 const workedWith = [
   'Toyota USA',
-  'Mainspring Energy',
   'Rough Country',
   'Stantec',
   'NASA Psyche',
@@ -25,11 +24,11 @@ export default function Hero() {
             </h1>
 
             <p className="rise mt-6 max-w-[36rem] text-[clamp(1.15rem,1.7vw,1.35rem)] leading-[1.55]" style={delay(1)}>
-              Technical product manager with a robotics engineering background.
+              Product manager with an engineering degree who builds his own AI tools.
             </p>
             <p className="muted rise mt-3 max-w-[36rem] text-[1.05rem]" style={delay(2)}>
-              I turn customer needs and engineering constraints into manufacturable products, from
-              factory floors in China to AI software.
+              I work out what customers need, turn it into clear requirements, and build web apps and AI
+              workflows myself. On the hardware side, I evaluated 10 factories across China.
             </p>
 
             <div className="rise mt-8 flex flex-wrap gap-3" style={delay(3)}>

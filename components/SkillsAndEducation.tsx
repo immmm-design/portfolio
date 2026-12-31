@@ -21,7 +21,6 @@ export default function SkillsAndEducation() {
     <Section id="education" title="Education & skills">
       <div className="grid gap-5 md:grid-cols-2">
         {education.map((edu) => {
-          const expected = edu.endDate.includes('2026');
           return (
             <article key={edu.id} className="card flex gap-5 p-6">
               {schoolLogos[edu.id] && (
@@ -36,7 +35,6 @@ export default function SkillsAndEducation() {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-[1.15rem] font-semibold tracking-tight">{edu.degree}</h3>
-                  {expected && <span className="chip chip-accent">In progress</span>}
                 </div>
                 <p className="mt-0.5 font-medium">{edu.institution}</p>
                 <p className="subtle mt-0.5 text-sm">
