@@ -14,7 +14,7 @@ export const experiences: Experience[] = [
     bullets: [
       'Compared **10 automated factories** in China on site for quality, cost, production capability, process controls, manufacturability, and supplier risk, inspecting casting, forging, machining, and laser cutting against engineering drawings.',
       'Translated requirements from **3 U.S. customers** (Toyota USA, Rough Country, and a U.S. energy company) into prioritized technical issues, risks, and next steps for cross-functional engineering, quality, and sourcing teams.',
-      'Worked with a large laser manufacturer in China to move temperature records from paper to Excel and cut the sheet U.S. customers asked for from over **200 requirements to 50** so it stayed easy for the factory.',
+      'Worked with a large laser manufacturer in China and its U.S. customers to find a middle ground. Temperature records moved from paper to Excel, on a sheet cut from over **200 requirements to 50** that the factory could keep up with.',
       'Coordinated product validation and supplier performance reviews on existing customer programs to **protect key accounts**.',
       'Presented each factory recommendation to **customers and senior product leadership**, backed by supplier evaluations, quality reports, product-testing observations, and recurring progress reports.',
     ],
@@ -62,7 +62,7 @@ export const experiences: Experience[] = [
     highlights: ['~30% shorter design cycles', '2 robotic welding cells'],
     bullets: [
       'Cut design cycles by **approximately 30%** with a fitment database covering 50+ truck models that reduced repeat research.',
-      'Helped move **2 OTC DAIHEN robotic welding cells** to a new facility, reassembling, reprogramming, and testing them for production.',
+      'Helped move and reassemble **2 OTC DAIHEN robotic welding cells** at a new facility, and took part in reprogramming and testing.',
       'Compiled illustrated install guides for truck bumpers.',
     ],
   },
