@@ -41,7 +41,7 @@ export default async function OpengraphImage() {
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -2, lineHeight: 1 }}>Ivan Makarenko</div>
             <div style={{ fontSize: 34, color: TEXT, marginTop: 22 }}>Product Manager</div>
-            <div style={{ fontSize: 26, color: MUTED, marginTop: 10 }}>AI tools, web apps, and hardware products</div>
+            <div style={{ fontSize: 26, color: MUTED, marginTop: 10 }}>Hardware, software, and AI products</div>
           </div>
           <div style={{ display: 'flex', fontSize: 24, color: MUTED }}>M.S. Columbia University. New York, NY</div>
         </div>
