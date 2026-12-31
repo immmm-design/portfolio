@@ -29,7 +29,7 @@ export default function Experience() {
     <Section
       id="experience"
       title="Experience"
-      description="Factory evaluation, consulting, automation, and new product development."
+      description="Product management, technology consulting, and engineering internships."
     >
       <ol className="space-y-4">
         {experiences.map((exp, index) => {
