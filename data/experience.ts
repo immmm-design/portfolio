@@ -14,7 +14,7 @@ export const experiences: Experience[] = [
     bullets: [
       'Compared **10 automated factories** in China on site for quality, cost, production capability, process controls, manufacturability, and supplier risk, inspecting casting, forging, machining, and laser cutting against engineering drawings.',
       'Translated requirements from **3 U.S. customers** (Toyota USA, Rough Country, and a U.S. energy company) into prioritized technical issues, risks, and next steps for cross-functional engineering, quality, and sourcing teams.',
-      'Worked with a large laser manufacturer in China to move temperature records from paper to Excel, and cut the sheet U.S. customers asked for from over **200 requirements to 50** so it stayed easy for the factory.',
+      'Worked with a large laser manufacturer in China to move temperature records from paper to Excel and cut the sheet U.S. customers asked for from over **200 requirements to 50** so it stayed easy for the factory.',
       'Coordinated product validation and supplier performance reviews on existing customer programs to **protect key accounts**.',
       'Presented each factory recommendation to **customers and senior product leadership**, backed by supplier evaluations, quality reports, product-testing observations, and recurring progress reports.',
     ],
