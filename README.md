@@ -1,6 +1,6 @@
 # Ivan Makarenko - Portfolio Website
 
-Portfolio site for Ivan Makarenko, a robotics engineer turned technical product manager. Built with Next.js, TypeScript, and Tailwind CSS.
+Portfolio site for Ivan Makarenko, a product manager with an engineering degree who builds his own AI tools. Built with Next.js, TypeScript, and Tailwind CSS.
 
 ## Design
 
