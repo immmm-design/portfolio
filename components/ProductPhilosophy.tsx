@@ -14,7 +14,7 @@ const steps = [
   {
     title: 'Define',
     description:
-      'Translate needs into requirements, constraints, and success metrics. FoldRide Pro went from rider feedback to product requirements, 6 drawing revisions, and production-intent STEP files.',
+      'Translate needs into requirements people can meet. When U.S. customers asked a laser manufacturer for a sheet with over 200 requirements, we worked out a version with 50 that the factory could keep up with.',
   },
   {
     title: 'Validate',

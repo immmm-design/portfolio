@@ -7,6 +7,34 @@ const NASA_PAGE =
 // problem / role / work / outcome shape hiring managers expect.
 export const projects: Project[] = [
   {
+    id: 'foldride',
+    title: 'FoldRide Pro',
+    category: 'Consumer hardware',
+    role: 'Inventor & Product Lead',
+    context: 'Foldable electric skateboard, 2025 – Present',
+    status: 'Patent pending',
+    summary: 'A foldable electric skateboard for commuters, taken from concept to production-intent design.',
+    metrics: ['500 riders gave feedback', '70% would buy'],
+    tags: ['Pricing', 'Unit cost', 'DFM', 'Concept testing', 'Factory partner'],
+    caseStudy: {
+      problem:
+        'Commuters need a board that folds down to carry and still holds up on the street.',
+      role: 'Inventor and product lead.',
+      work: [
+        'Compared prices of **5 competing boards** and set a target price under $999.',
+        'Tested that price in concept feedback from **500 prospective riders**.',
+        'Modeled unit cost and margin in **3 scenarios** that include freight, duties, and warranty, and identified the certifications the board will need.',
+        'Took the design through drawing revisions to production-intent STEP files.',
+        'Planned the first prototype build, cost, and timeline with a factory partner.',
+      ],
+      outcome: [
+        '**70%** of prospective riders said they would buy at the target price.',
+        'Filed a **U.S. provisional patent application**. Visual details are withheld while it is pending.',
+        'Next step is the first physical prototype.',
+      ],
+    },
+  },
+  {
     id: 'perkpulse',
     title: 'PerkPulse',
     category: 'Web app',
@@ -39,31 +67,6 @@ export const projects: Project[] = [
     link: 'https://perk-pulse-zeta.vercel.app/',
     linkText: 'Open the app',
     sideLink: { label: 'GitHub', href: 'https://github.com/immmm-design/PerkPulse' },
-  },
-  {
-    id: 'foldride',
-    title: 'FoldRide Pro',
-    category: 'Consumer hardware',
-    role: 'Inventor & Product Lead',
-    context: 'Foldable electric skateboard, 2025 – Present',
-    status: 'Patent pending',
-    summary: 'A foldable electric skateboard for commuters, taken from concept to production-intent design.',
-    metrics: ['500 riders gave feedback', '70% would buy'],
-    tags: ['DFM', 'Concept testing', 'Factory partner'],
-    caseStudy: {
-      problem:
-        'Commuters need a board that folds down to carry and still holds up on the street.',
-      role: 'Inventor and product lead.',
-      work: [
-        'Tested the sub-$999 target price in concept feedback from **500 prospective riders**.',
-        'Took the design through **6 drawing revisions** to production-intent STEP files.',
-        'Planned the first prototype build, cost, and timeline with a factory partner.',
-      ],
-      outcome: [
-        '**70%** of prospective riders said they would buy at the target price.',
-        'Filed a **U.S. provisional patent application**. Visual details are withheld while it is pending.',
-      ],
-    },
   },
   {
     id: 'nasa-psyche',
