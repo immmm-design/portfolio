@@ -24,11 +24,12 @@ export default function Hero() {
             </h1>
 
             <p className="rise mt-6 max-w-[36rem] text-[clamp(1.15rem,1.7vw,1.35rem)] leading-[1.55]" style={delay(1)}>
-              Product manager with an engineering degree who builds his own AI tools.
+              Product manager with a robotics engineering degree, working across hardware and software.
             </p>
             <p className="muted rise mt-3 max-w-[36rem] text-[1.05rem]" style={delay(2)}>
-              I work out what customers need, turn it into clear requirements, and build web apps and AI
-              workflows myself. On the hardware side, I evaluated 10 factories across China.
+              I find out what customers need, turn it into clear requirements, and stay close to the people
+              building it. I compared 10 factories across China for U.S. customers, led 10+ software and
+              analytics products for clients, and build my own apps with Claude Code.
             </p>
 
             <div className="rise mt-8 flex flex-wrap gap-3" style={delay(3)}>

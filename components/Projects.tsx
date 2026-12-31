@@ -292,7 +292,7 @@ export default function Projects() {
     <Section
       id="projects"
       title="Projects"
-      description="A live web app, a patent-pending consumer device, and a NASA-mentored rover."
+      description="A patent-pending consumer device, a live web app, and a NASA-mentored rover."
     >
       <div className="grid gap-5 md:grid-cols-2 min-[70rem]:grid-cols-3">
         {projects.map((project) => (
