@@ -4,7 +4,7 @@ import Section from './Section';
 const facts = [
   { figure: '10', text: 'automated factories walked across China, finding out who could actually build what our customers needed' },
   { figure: '2', text: 'robotic welding cells I helped set up, now running in production' },
-  { figure: '20+', text: 'retainer clients in my consulting practice, with me as their main contact' },
+  { figure: '20+', text: 'clients in my consulting practice, with me as their main contact' },
 ];
 
 export default function About() {
