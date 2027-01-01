@@ -57,7 +57,7 @@ export const projects: Project[] = [
         'Added a card advisor that ranks cards for a purchase, and a calendar export for every deadline.',
         'In the first version, had GPT-4o-mini turn benefit terms into **13 structured fields**, with a confidence rating on every result so people could check it before saving.',
         'Chose plain keyword rules for the card advisor, because a model call would only add delay.',
-        'Shipped on Next.js, TypeScript, and Supabase PostgreSQL, with unit and browser tests on every push and automated GitHub-to-Vercel releases.',
+        'Built with Next.js, TypeScript, and Supabase PostgreSQL, with unit and browser tests on every push and automated GitHub-to-Vercel releases.',
       ],
       outcome: [
         'First version, in controlled tests: **20/20 valid outputs** from the GPT-4o-mini parser, and **28/30 correct categories** from the advisor\u2019s keyword rules, with no model involved.',

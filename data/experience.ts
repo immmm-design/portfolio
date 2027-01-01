@@ -28,10 +28,10 @@ export const experiences: Experience[] = [
     endDate: '2025-12',
     arrangement: 'Alongside school',
     summary: 'Ran a technology consulting practice, taking software, web, and analytics products from discovery to delivery.',
-    highlights: ['20+ retainer clients', '10+ products delivered'],
+    highlights: ['20+ clients', '10+ products delivered'],
     bullets: [
       'Took **10+ software, web, and analytics products** for startup, construction, legal, and retail clients from discovery through delivery.',
-      'Planned roadmaps and priorities with **20+ retainer clients** as their primary point of contact for requirements and delivery.',
+      'Served as the primary point of contact for **20+ clients** for requirements and delivery, and planned roadmaps and priorities with those on retainer.',
       'Used a vehicle transport client\'s customer data to see that past customers were not being followed up with, and helped set up a **follow-up system** that shows who to contact. The company then won more customers.',
       'Coded client websites and **Python and SQL analytics tools**, and built Tableau and Excel dashboards, while embedded with client engineering and IT teams.',
       'Scoped, sourced, and tested custom hardware and network setups through user acceptance testing.',
